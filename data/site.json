@@ -10,7 +10,7 @@
     "theme_color": "#0a0e12",
     "copyright_year": 2026,
     "og_image": "/assets/og-1749.png",
-    "og_image_alt": "1749 Ltd. banner showing an illustrative Laplace Bayesian prior-to-posterior density curve with a 94% highest density interval."
+    "og_image_alt": "1749 Ltd. banner showing the SVNTN FORTY NINE 1749 monogram beside an illuminated three-dimensional Laplace probability distribution spire."
   },
   "company": {
     "legal_name": "1749 Ltd.",
@@ -34,16 +34,16 @@
       "href": "#projects"
     },
     {
-      "label": "Directory",
-      "href": "#ecosystem"
-    },
-    {
       "label": "Work we do",
       "href": "#work"
     },
     {
       "label": "Writing",
       "href": "#writing"
+    },
+    {
+      "label": "Directory",
+      "href": "#ecosystem"
     },
     {
       "label": "Contact",
@@ -53,7 +53,7 @@
   "hero": {
     "eyebrow": "1749 Ltd. · Applied Science & Software",
     "headline": "Bayesian marketing science, custom analytical software, and grounded AI agents.",
-    "lede": "1749 is a specialist quantitative studio founded by Niall Oulton. Most of our public work lives in dedicated products, MCP servers, and open-source repositories rather than on this page. Use the links below to go straight to what you need.",
+    "lede": "We build Bayesian measurement platforms, custom decision software, and tool-grounded AI systems for brands, agencies, and data teams. Explore Simba, our open-source projects, or work with us directly.",
     "primary_cta": {
       "label": "Explore projects",
       "href": "#projects"
@@ -360,13 +360,17 @@
       "index": "01",
       "short_label": "Bayesian marketing science",
       "kicker": "01 / Bayesian marketing science",
-      "heading": "Custom PyMC models for complex measurement problems.",
-      "body": "When off-the-shelf marketing mix models flatten long-term brand demand or miss multi-market structure, we build bespoke hierarchical Bayesian models, two-stage brand workflows, and incrementality calibration programmes in PyMC and PyMC-Marketing. Models can deploy directly into Simba or into your own stack.",
-      "note": "Typical engagements run from focused model audits through to full multi-market builds with team handover.",
+      "heading": "Custom Bayesian models, lift tests, and decision science.",
+      "body": "When off-the-shelf models miss multi-market structure, long-term brand demand, or causal incrementality, we build bespoke Bayesian models and experimentation programmes in PyMC, PyMC-Marketing, and CausalPy. Scope spans hierarchical and granular MMM, geo-lift test design and readouts, risk-adjusted budget optimisation, and custom forecasting or pricing models.",
+      "note": "Models deploy directly into Simba, run inside your internal cloud stack, or hand over as reproducible open-source code.",
       "related_links": [
         {
           "label": "Simba Custom Models",
           "href": "https://getsimba.ai/custom-models/"
+        },
+        {
+          "label": "Lift Tests as Likelihoods Guide",
+          "href": "https://getsimba.ai/blog/lift-tests-likelihood-observations-bayesian-mmm/"
         },
         {
           "label": "Long-Term Brand VARX Guide",
@@ -377,55 +381,55 @@
       "items": [
         {
           "code": "hierarchical_mmm",
-          "title": "Hierarchical and multi-market MMM",
-          "detail": "Pool statistical strength across markets, regions, or product lines with explicit posterior uncertainty."
+          "title": "Hierarchical, brand, and granular MMM",
+          "detail": "Pool statistical strength across markets, regions, and tactics, combining evolving baselines, VARX brand tracking, and lift-calibrated posteriors."
         },
         {
-          "code": "brand_and_lift",
-          "title": "Long-term brand and lift calibration",
-          "detail": "Combine time-varying baselines, VARX brand tracking, and geo-experiment lift tests so short-term models do not zero out brand spend."
+          "code": "lift_experiments",
+          "title": "Geo-experiment and lift test design",
+          "detail": "Design matched-market and regional holdout tests with power analysis, catchment balancing, Bayesian synthetic control (CausalPy) readouts, and direct MMM calibration."
         },
         {
-          "code": "model_audit",
-          "title": "Methodology audit and enablement",
-          "detail": "Review existing priors, diagnostics, and optimisation constraints with reproducible notebooks and direct team working sessions."
+          "code": "bayesian_decisions",
+          "title": "Bayesian decision-making and custom models",
+          "detail": "Move beyond point estimates with risk-adjusted budget optimisation, quantile sales-cycle modelling, demand forecasting, CLV, diffusion curves, and pricing models."
         }
       ]
     },
     {
       "id": "browser-analytics",
       "index": "02",
-      "short_label": "Browser-native analytics software",
-      "kicker": "02 / Browser-native analytics software",
-      "heading": "Analytical web applications without heavy server estates.",
-      "body": "We design and engineer specialist planning, forecasting, geospatial, and statistical tools in TypeScript and Web Workers. Fragile spreadsheets and legacy R or Shiny services are replaced with fast, reproducible browser software verified against reference statistical fixtures.",
-      "note": "Built for analysts who need local-first speed, clean file exchange, and deterministic numerical parity.",
+      "short_label": "Custom analytical software",
+      "kicker": "02 / Custom analytical software",
+      "heading": "Lift-testing platforms, decision apps, and browser-native engines.",
+      "body": "We design and engineer custom analytics platforms, self-serve geo-lift and experimentation apps, internal planning tools, and white-label software built around real statistical engines. Whether replacing fragile spreadsheets and legacy R or Shiny services or shipping fast TypeScript and Web Worker applications without heavy server estates, every tool is verified against numerical fixtures.",
+      "note": "Built for FMCG, retail, agency, and commercial data teams who need responsive interfaces, clean data exchange, and full ownership of their codebase.",
       "related_links": [
-        {
-          "label": "Room by Room Browser Playgrounds",
-          "href": "https://roombyroom.1749.io/playground/"
-        },
         {
           "label": "Simba Platform Tour",
           "href": "https://getsimba.ai/tour/"
+        },
+        {
+          "label": "Room by Room Browser Playgrounds",
+          "href": "https://roombyroom.1749.io/playground/"
         }
       ],
       "list_heading": "Typical deliverables",
       "items": [
         {
-          "code": "legacy_migration",
-          "title": "Legacy R, Shiny, and spreadsheet modernisation",
-          "detail": "Migrate high-value analytical apps into maintainable TypeScript codebases with strict types and automated browser tests."
+          "code": "lift_platforms",
+          "title": "Geo-lift and experimentation platforms",
+          "detail": "Build bespoke self-serve platforms for matched-market selection, store-catchment and regional holdout mapping, power sizing, and automated Bayesian causal readouts."
         },
         {
           "code": "worker_compute",
-          "title": "Client-side numerical engines",
-          "detail": "Run regressions, distributions, and constrained optimisations in Web Workers with zero Python or R runtime required."
+          "title": "Browser-native numerical engines",
+          "detail": "Run synthetic controls, regressions, distributions, and constrained optimisations locally in TypeScript and Web Workers with zero Python or R server required."
         },
         {
-          "code": "reproducible_io",
-          "title": "Reproducible workspaces and QA",
-          "detail": "Import CSV, Excel, and structured datasets cleanly, export portable project files, and lock behaviour with numerical golden fixtures."
+          "code": "legacy_migration",
+          "title": "White-label apps and R/Shiny modernisation",
+          "detail": "Turn brittle notebooks, spreadsheets, and legacy Shiny services into strictly typed internal or client-facing tools locked with numerical golden fixtures."
         }
       ]
     },
@@ -463,6 +467,43 @@
           "code": "agent_evals",
           "title": "Automated evaluation suites",
           "detail": "Measure tool selection, numerical fidelity, and failure modes across golden test cases before changes reach users."
+        }
+      ]
+    },
+    {
+      "id": "training-inhousing",
+      "index": "04",
+      "short_label": "Training, onboarding & support",
+      "kicker": "04 / Training, onboarding & support",
+      "heading": "Onboarding, initial model fits, and lasting internal capability.",
+      "body": "For agencies and brands adopting Simba or building an internal marketing science practice, we run structured onboarding, assisted initial model builds, specialist training, and embedded senior support through to independent operation.",
+      "note": "Structured to transfer methodology, live workflows, and operational confidence without agency lock-in.",
+      "related_links": [
+        {
+          "label": "Simba Platform & Onboarding",
+          "href": "https://getsimba.ai/platform/"
+        },
+        {
+          "label": "Simba Methodology & Docs",
+          "href": "https://docs.simba-mmm.com/"
+        }
+      ],
+      "list_heading": "Typical deliverables",
+      "items": [
+        {
+          "code": "simba_onboarding",
+          "title": "Simba onboarding and initial model fits",
+          "detail": "Hands-on setup from raw data preparation through first live Simba studies, assisted initial model builds, diagnostic sign-off, and commercial readout handover."
+        },
+        {
+          "code": "specialist_training",
+          "title": "Bayesian and MMM team training",
+          "detail": "Practical workshops and working sessions for agencies, analysts, and marketing leads covering Simba, PyMC-Marketing, priors, diagnostics, and decision use."
+        },
+        {
+          "code": "embedded_inhousing",
+          "title": "Embedded support and in-housing direction",
+          "detail": "Place a senior marketing scientist alongside your team for model audits, quarterly refreshes, RFP and stack evaluation, and internal econometric delivery."
         }
       ]
     }
@@ -560,7 +601,7 @@
       },
       {
         "question": "What direct consultancy and engineering work does 1749 take on?",
-        "answer": "Alongside operating Simba, 1749 delivers custom hierarchical Bayesian marketing mix models in PyMC and PyMC-Marketing, browser-native analytical TypeScript software (including modernising legacy R, Shiny, and spreadsheet workflows), and custom MCP servers, agent governance pipelines, and evaluation suites."
+        "answer": "Alongside operating Simba, 1749 delivers custom Bayesian and statistical modelling (hierarchical and granular MMM, geo-experiment and lift test design with CausalPy, decision-making under uncertainty, forecasting, and pricing), custom analytical software (including self-serve geo-lift testing platforms, white-label apps, browser-native TypeScript engines, and R/Shiny modernisation), grounded AI agents and MCP servers, and Simba onboarding, assisted initial model fits, team training, and in-housing support."
       },
       {
         "question": "Where did the older 1749.io blog articles and tools move?",
@@ -568,14 +609,14 @@
       },
       {
         "question": "Should I go to getsimba.ai or contact 1749 directly?",
-        "answer": "If you want to start a 28-day Simba platform trial, test Simba MCP, or review Simba pricing and trust documentation, go straight to getsimba.ai. For bespoke Bayesian modelling, custom analytical web applications, or AI agent engineering, email info@1749.io or book an introductory call via calendly.com/1749-info/."
+        "answer": "If you want to start a 28-day Simba platform trial, test Simba MCP, or review Simba pricing and trust documentation, go straight to getsimba.ai. For bespoke Bayesian modelling, lift test design and geo-testing platforms, custom analytical software, grounded AI agent engineering, or Simba onboarding, initial model fits, and team training, email info@1749.io or book an introductory call via calendly.com/1749-info/."
       }
     ]
   },
   "contact": {
     "eyebrow": "Contact",
     "heading": "Start a conversation",
-    "body": "For bespoke Bayesian modelling, custom analytical software, or grounded AI agent engineering, email us directly or book a short introductory call. For Simba product trials and walkthroughs, head straight to getsimba.ai.",
+    "body": "For bespoke Bayesian modelling, geo-lift test design and platforms, custom analytical software, grounded AI agents, or Simba onboarding, training, and in-housing support, email us directly or book a short introductory call. For self-serve Simba trials and walkthroughs, head straight to getsimba.ai.",
     "primary_cta": "Book an introductory call",
     "secondary_cta": "Email info@1749.io",
     "simba_cta": "Go to Simba"

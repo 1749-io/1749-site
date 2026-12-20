@@ -157,20 +157,32 @@ a {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.72rem;
   color: var(--ink);
   min-height: 44px;
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 62px;
+  height: 40px;
+  flex-shrink: 0;
+  transition: filter 160ms ease;
+}
+
+.brand-link:hover .brand-mark {
+  filter: brightness(1.08);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--line-strong);
   flex-shrink: 0;
 }
 
 .brand-wordmark {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.24rem;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -332,8 +344,8 @@ a:hover .ext-arrow {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  gap: clamp(2.25rem, 5vw, 4.25rem);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
   align-items: center;
 }
 
@@ -375,142 +387,212 @@ a:hover .ext-arrow {
   opacity: 0.5;
 }
 
-/* Hero interactive Bayesian card */
-.bayes-panel {
-  background: linear-gradient(165deg, rgba(20, 29, 37, 0.92) 0%, rgba(13, 19, 25, 0.95) 100%);
-  border: 1px solid var(--line);
+/* Hero 3D particle distribution observatory */
+.dist-observatory {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 82% 70% at 50% 48%, var(--dist-glow, rgba(216, 166, 108, 0.13)) 0%, rgba(11, 16, 22, 0.92) 64%, #080c10 100%);
+  border: 1px solid rgba(218, 229, 236, 0.1);
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1.3rem 1.2rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 480ms ease;
 }
 
-.bayes-panel-head {
+.dist-observatory[data-dist="laplace"] {
+  --dist-accent: #e7bc89;
+  --dist-glow: rgba(216, 166, 108, 0.14);
+}
+
+.dist-observatory[data-dist="normal"] {
+  --dist-accent: #64c5be;
+  --dist-glow: rgba(100, 197, 190, 0.14);
+}
+
+.dist-observatory[data-dist="mixture"] {
+  --dist-accent: #d8b589;
+  --dist-glow: rgba(162, 184, 152, 0.12);
+}
+
+.dist-observatory[data-dist="student-t"] {
+  --dist-accent: #e5b77c;
+  --dist-glow: rgba(132, 178, 198, 0.14);
+}
+
+.dist-observatory[data-dist="dirichlet"] {
+  --dist-accent: #7ac4a2;
+  --dist-glow: rgba(122, 196, 162, 0.14);
+}
+
+.dist-hud-top {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 0.45rem 0.75rem;
-  margin-bottom: 0.55rem;
+  gap: 0.75rem;
+  padding: 1.15rem 1.3rem 0.25rem;
 }
 
-.bayes-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.bayes-obs-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  flex-shrink: 0;
-  color: var(--ink-soft);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--line);
-}
-
-.bayes-canvas-wrap {
-  margin: 0.15rem -0.2rem 0.75rem;
-}
-
-.bayes-canvas-wrap svg {
-  width: 100%;
-  height: auto;
-}
-
-.bayes-controls {
+.dist-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  gap: 0.18rem;
+  min-width: 0;
 }
 
-.bayes-presets {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.4rem;
-}
-
-.bayes-preset {
-  appearance: none;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  padding: 0.45rem 0.4rem;
-  color: var(--muted);
+.dist-kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.25;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.bayes-preset:hover {
-  color: var(--ink-soft);
-  border-color: var(--line-strong);
-}
-
-.bayes-preset[aria-pressed="true"] {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent-bright);
-}
-
-.bayes-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.bayes-slider-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.bayes-slider {
-  flex: 1;
-  accent-color: var(--accent);
-  height: 4px;
-  cursor: pointer;
-}
-
-.bayes-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-}
-
-.bayes-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.14rem;
-}
-
-.bayes-stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: 0.69rem;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--dist-accent, var(--accent));
+  transition: color 360ms ease;
 }
 
-.bayes-stat-value {
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
+.dist-name {
+  font-family: var(--font-display);
+  font-size: 1.16rem;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--ink);
+  transition: opacity 200ms ease;
+}
+
+.dist-formula {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 200ms ease;
+}
+
+.dist-observatory.is-swapping .dist-name,
+.dist-observatory.is-swapping .dist-formula {
+  opacity: 0.42;
+}
+
+.dist-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(10, 14, 18, 0.68);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.dist-toggle:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dist-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dist-accent, var(--accent));
+  box-shadow: 0 0 8px var(--dist-accent, var(--accent));
+  transition: background-color 360ms ease, box-shadow 360ms ease, opacity 200ms ease;
+  animation: distPulse 2.4s ease-in-out infinite;
+}
+
+.dist-toggle[aria-pressed="true"] .dist-pulse {
+  animation: none;
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+@keyframes distPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+
+.dist-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4.25;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dist-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.dist-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.dist-observatory.is-ready .dist-fallback {
+  opacity: 0;
+}
+
+.dist-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dist-hint {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.05em;
+  color: rgba(166, 180, 191, 0.48);
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.dist-observatory.is-interacted .dist-hint {
+  opacity: 0;
+}
+
+.dist-progress {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(218, 229, 236, 0.06);
+  overflow: hidden;
+}
+
+.dist-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--dist-accent, var(--accent));
+  opacity: 0.72;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: background-color 360ms ease;
 }
 
 /* Chapter band wrappers */
@@ -863,8 +945,8 @@ a:hover .ext-arrow {
 
 .discipline-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
   padding: 0.45rem;
   background: rgba(8, 12, 16, 0.58);
   border: 1px solid var(--line);
@@ -1347,7 +1429,20 @@ a:hover .ext-arrow {
 .footer-entity {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.footer-mark {
+  width: 56px;
+  height: 36px;
+  flex-shrink: 0;
 }
 
 .footer-entity strong {
@@ -1472,7 +1567,7 @@ a:hover .ext-arrow {
   }
 
   .discipline-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .discipline-stage {
@@ -1523,13 +1618,29 @@ a:hover .ext-arrow {
     border-radius: var(--radius-md);
   }
 
-  .bayes-presets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .discipline-tabs {
+    grid-template-columns: 1fr;
   }
 
-  .bayes-stats {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
+  .dist-hud-top {
+    padding: 0.9rem 1rem 0.2rem;
+  }
+
+  .dist-kicker {
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+  }
+
+  .dist-formula {
+    font-size: 0.69rem;
+  }
+
+  .dist-stage {
+    aspect-ratio: 4 / 3.6;
+  }
+
+  .dist-hint {
+    display: none;
   }
 
   .meta-card dl {

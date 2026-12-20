@@ -160,11 +160,11 @@ class TestSiteBuild(unittest.TestCase):
         ):
             self.assertNotIn(third_party, html_text, f"Unexpected third-party asset in homepage: {third_party}")
 
-        # Strict over-the-wire performance budget: gzipped HTML (with inline CSS + SVGs + JSON-LD) + JS < 26 KB
+        # Strict over-the-wire performance budget: gzipped HTML (inline CSS + SVGs + JSON-LD) + 3D particle JS < 30 KB
         html_raw = html_path.read_bytes()
         js_raw = js_path.read_bytes()
         gz_total = len(gzip.compress(html_raw, compresslevel=9)) + len(gzip.compress(js_raw, compresslevel=9))
-        self.assertLess(gz_total, 26_000, f"Homepage + JS gzipped payload too large: {gz_total} bytes")
+        self.assertLess(gz_total, 30_000, f"Homepage + JS gzipped payload too large: {gz_total} bytes")
         self.assertLess(len(html_raw) + len(js_raw), 115_000, "Uncompressed homepage + JS exceeded 115 KB")
 
     def test_css_protects_buttons_and_scroll_margin(self) -> None:
@@ -190,6 +190,12 @@ class TestSiteBuild(unittest.TestCase):
         self.assertTrue(inspector.has_footer)
         self.assertEqual(inspector.nested_anchors, 0, "Nested <a> elements are invalid HTML")
         self.assertEqual(inspector.canonical, "https://1749.io/")
+        self.assertIn("dist-observatory", inspector.ids)
+        self.assertIn("dist-canvas", inspector.ids)
+        self.assertIn("Laplace (1749)", html_text)
+        js_text = (self.out_dir / "assets/app.js").read_text(encoding="utf-8")
+        for dist_id in ("laplace", "normal", "mixture", "student-t", "dirichlet"):
+            self.assertIn(dist_id, js_text, f"Missing hero distribution definition: {dist_id}")
 
         # Verify rich cross-linking across verified 1749 properties
         hrefs = {link.get("href", "") for link in inspector.links}
@@ -333,7 +339,6 @@ class TestSiteBuild(unittest.TestCase):
     def test_no_stale_legacy_claims_or_private_leaks(self) -> None:
         banned_terms = [
             "Outlon",
-            "SVNTN",
             "GoDaddy",
             "Copyright \u00a9 2023",
             "GPT-4",

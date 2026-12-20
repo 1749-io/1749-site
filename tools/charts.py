@@ -24,10 +24,8 @@ def _hill(x: float, alpha: float, k: float, gamma: float) -> float:
 
 
 def _render_icon_pixels(size: int) -> bytearray:
-    """Render the geometric 1749 obsidian-and-brass posterior icon as an RGB bytearray."""
+    """Render the 2x2 Swiss-grid 17/49 obsidian-and-brass icon as an RGB bytearray."""
     pixels = bytearray(size * size * 3)
-    cx = size * 0.5
-    radius = size * 0.22
 
     def blend(px: int, py: int, cr: int, cg: int, cb: int, alpha: float) -> None:
         if 0 <= px < size and 0 <= py < size:
@@ -37,47 +35,53 @@ def _render_icon_pixels(size: int) -> bytearray:
             pixels[idx + 1] = int(pixels[idx + 1] * inv + cg * alpha)
             pixels[idx + 2] = int(pixels[idx + 2] * inv + cb * alpha)
 
-    # Background obsidian slate with subtle rounded border
+    # Background obsidian slate (#0a0e12)
     for y in range(size):
         for x in range(size):
             idx = (y * size + x) * 3
-            pixels[idx] = 12
-            pixels[idx + 1] = 17
-            pixels[idx + 2] = 23
+            pixels[idx] = 10
+            pixels[idx + 1] = 14
+            pixels[idx + 2] = 18
 
-    # Subtle inner border frame
-    pad = max(2, size // 16)
+    # Subtle brass inner border frame
+    pad = max(1, size // 18)
     for x in range(pad, size - pad):
-        blend(x, pad, 216, 166, 108, 0.36)
-        blend(x, size - 1 - pad, 216, 166, 108, 0.36)
+        blend(x, pad, 216, 166, 108, 0.38)
+        blend(x, size - 1 - pad, 216, 166, 108, 0.38)
     for y in range(pad, size - pad):
-        blend(pad, y, 216, 166, 108, 0.36)
-        blend(size - 1 - pad, y, 216, 166, 108, 0.36)
+        blend(pad, y, 216, 166, 108, 0.38)
+        blend(size - 1 - pad, y, 216, 166, 108, 0.38)
 
-    # Posterior bell curve across x in [0.16*size, 0.84*size]
-    base_y = int(size * 0.76)
-    peak_h = size * 0.48
-    stroke = max(1.4, size / 24.0)
-    for px in range(int(size * 0.14), int(size * 0.86)):
-        z = (px - cx) / (size * 0.13)
-        curve_y = base_y - peak_h * math.exp(-0.5 * z * z)
-        # Fill beneath curve
-        for py in range(int(curve_y), base_y + 1):
-            blend(px, py, 216, 166, 108, 0.18)
-        # Anti-aliased curve stroke
-        for py in range(max(0, int(curve_y - stroke - 1)), min(size, int(curve_y + stroke + 2))):
-            d = abs(py - curve_y)
-            if d <= stroke:
-                blend(px, py, 216, 166, 108, max(0.0, 1.0 - d / (stroke + 0.5)))
+    # Subtle internal crosshairs dividing the 2x2 grid
+    mid = size // 2
+    for i in range(pad + 2, size - pad - 2):
+        blend(mid, i, 218, 229, 236, 0.08)
+        blend(i, mid, 218, 229, 236, 0.08)
 
-    # Peak marker dot
-    dot_r = max(1.6, size / 22.0)
-    peak_y = base_y - peak_h
-    for py in range(int(peak_y - dot_r - 1), int(peak_y + dot_r + 2)):
-        for px in range(int(cx - dot_r - 1), int(cx + dot_r + 2)):
-            dist = math.hypot(px - cx, py - peak_y)
-            if dist <= dot_r:
-                blend(px, py, 238, 242, 244, 1.0)
+    def draw_glyph(ch: str, ox: int, oy: int, sc: int, color: tuple[int, int, int]) -> None:
+        cr, cg, cb = color
+        glyph = _FONT_5X7[ch]
+        for gy, row in enumerate(glyph):
+            for gx, bit in enumerate(row):
+                if bit == "1":
+                    for dy in range(sc):
+                        for dx in range(sc):
+                            blend(ox + gx * sc + dx, oy + gy * sc + dy, cr, cg, cb, 1.0)
+
+    # Crisp 2x2 grid: 1 7 (ivory) over 4 9 (warm brass)
+    sc = max(1, int(round(size / 22.0)))
+    gw = 5 * sc
+    gh = 7 * sc
+    c1 = int(size * 0.30) - gw // 2
+    c2 = int(size * 0.70) - gw // 2
+    r1 = int(size * 0.29) - gh // 2
+    r2 = int(size * 0.71) - gh // 2
+    ivory = (238, 242, 244)
+    brass = (231, 188, 137)
+    draw_glyph("1", c1, r1, sc, ivory)
+    draw_glyph("7", c2, r1, sc, ivory)
+    draw_glyph("4", c1, r2, sc, brass)
+    draw_glyph("9", c2, r2, sc, brass)
     return pixels
 
 
@@ -119,16 +123,48 @@ def generate_favicon_ico(dest: Path) -> None:
 
 
 def render_favicon_svg() -> str:
-    """Crisp geometric 1749 monogram mark for browser tabs and touch icons."""
+    """Crisp 2x2 Swiss-grid 17/49 vector monogram for browser tabs (pure paths, zero font dependency)."""
     return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="1749">
   <rect width="64" height="64" rx="14" fill="#0a0e12"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#d8a66c" stroke-opacity="0.32" stroke-width="1.5"/>
-  <path d="M10 47 C18 47, 23 18, 32 18 C41 18, 46 47, 54 47" fill="none" stroke="#d8a66c" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M10 47 C18 47, 23 18, 32 18 C41 18, 46 47, 54 47 L54 50 L10 50 Z" fill="#d8a66c" fill-opacity="0.16"/>
-  <line x1="32" y1="15" x2="32" y2="50" stroke="#eef2f4" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
-  <circle cx="32" cy="18" r="2.6" fill="#eef2f4"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#d8a66c" stroke-opacity="0.38" stroke-width="1.5"/>
+  <line x1="32" y1="10" x2="32" y2="54" stroke="#dbe6ed" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="10" y1="32" x2="54" y2="32" stroke="#dbe6ed" stroke-opacity="0.08" stroke-width="1"/>
+  <g fill="none" stroke="#eef2f4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16.5 18.2 L21.2 14.5 L21.2 28.5"/>
+    <path d="M37.5 14.5 L48.2 14.5 L41.5 28.5"/>
+  </g>
+  <g fill="none" stroke="#e7bc89" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23.5 49.5 L23.5 35.5 L15.5 45.2 L26.2 45.2"/>
+    <circle cx="42.8" cy="39.8" r="4.3"/>
+    <path d="M47.1 39.8 L47.1 44.6 C47.1 48.1 44.5 49.6 39.6 49.5"/>
+  </g>
 </svg>
 """
+
+
+def render_hero_laplace_fallback_svg() -> str:
+    """Ultra-light SSR/no-JS fallback showing isometric Laplace contours before Canvas paints."""
+    w, h = 560, 442
+    cx, cy = 280.0, 272.0
+    rings: list[str] = []
+    for ri in range(1, 11):
+        r = ri / 10.0
+        rx = 204.0 * (r ** 1.12)
+        ry = rx * 0.40
+        lift = 196.0 * math.exp(-2.15 * r * 1.48)
+        col = "#e7bc89" if r < 0.52 else "#64c5be"
+        op = max(0.16, 0.72 - 0.50 * r)
+        rings.append(
+            f'<ellipse cx="{cx:.0f}" cy="{cy - lift:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" '
+            f'fill="none" stroke="{col}" stroke-opacity="{op:.2f}" stroke-dasharray="2 5"/>'
+        )
+    return (
+        f'<svg class="dist-fallback" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'role="img" aria-label="Three-dimensional dotted Laplace probability distribution spire">'
+        f'{"".join(rings)}'
+        f'<circle cx="{cx:.0f}" cy="{cy - 196.0:.0f}" r="3" fill="#fff5e2"/>'
+        f"</svg>"
+    )
 
 
 def render_hero_bayesian_svg(n_obs: int = 24) -> str:

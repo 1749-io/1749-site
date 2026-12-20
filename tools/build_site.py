@@ -25,7 +25,7 @@ from charts import (
     generate_favicon_ico,
     generate_og_png,
     render_favicon_svg,
-    render_hero_bayesian_svg,
+    render_hero_laplace_fallback_svg,
     render_roombyroom_plan_svg,
     render_simba_curve_svg,
 )
@@ -103,20 +103,52 @@ def minify_html(raw: str) -> str:
 
 
 def minify_js(raw: str) -> str:
-    """Strip block comments and leading/trailing line whitespace safely."""
+    """Strip comments and safe non-string whitespace while preserving ASI newlines."""
     no_blocks = re.sub(r"/\*[\s\S]*?\*/", "", raw)
-    lines = [line.strip() for line in no_blocks.splitlines() if line.strip() and not line.strip().startswith("//")]
-    return "\n".join(lines) + "\n"
+    # Tokenise double/single/template strings so we never touch spaces inside literals
+    str_re = re.compile(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`)')
+    op_re = re.compile(r"\s*([,;(){}\[\]=?:<>]|===|!==|<=|>=|&&|\|\||\+=|-=|\*=|=>)\s*")
+
+    def compact_code(segment: str) -> str:
+        seg = re.sub(r"[ \t]+", " ", segment)
+        seg = op_re.sub(r"\1", seg)
+        return seg
+
+    out: list[str] = []
+    for raw_line in no_blocks.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("//"):
+            continue
+        parts = str_re.split(line)
+        rebuilt = "".join(p if i % 2 == 1 else compact_code(p) for i, p in enumerate(parts)).strip()
+        if rebuilt:
+            out.append(rebuilt)
+    return "\n".join(out) + "\n"
 
 
-def brand_mark_svg() -> str:
+def brand_mark_svg(width: int = 62, height: int = 40, css_class: str = "brand-mark") -> str:
+    """Modernised 5x3 SVNTN FORTY NINE + vertical brass 1749 architectural monogram."""
+    cols = (18, 39, 60, 81, 102)
+    rows = (
+        (24.5, ("S", "V", "N", "T", "N")),
+        (45.5, ("F", "O", "R", "T", "Y")),
+        (66.5, ("N", "I", "N", "E")),
+    )
+    glyphs = "".join(
+        f'<text x="{cols[ci]}" y="{ry}">{ch}</text>'
+        for ry, letters in rows
+        for ci, ch in enumerate(letters)
+    )
+    cls_attr = f' class="{css_class}"' if css_class else ""
     return (
-        '<svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">'
-        '<rect width="64" height="64" rx="14" fill="#121921" stroke="#d8a66c" stroke-opacity="0.34" stroke-width="1.5"/>'
-        '<path d="M11 47 C19 47, 23 19, 32 19 C41 19, 45 47, 53 47" fill="none" stroke="#d8a66c" stroke-width="2.5" stroke-linecap="round"/>'
-        '<path d="M11 47 C19 47, 23 19, 32 19 C41 19, 45 47, 53 47 L53 50 L11 50 Z" fill="#d8a66c" fill-opacity="0.16"/>'
-        '<line x1="32" y1="16" x2="32" y2="50" stroke="#eef2f4" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>'
-        '<circle cx="32" cy="19" r="2.6" fill="#eef2f4"/>'
+        f'<svg{cls_attr} viewBox="0 0 120 78" width="{width}" height="{height}" aria-hidden="true">'
+        '<rect x="1" y="1" width="118" height="76" rx="10" fill="#10161e" stroke="#d8a66c" stroke-opacity="0.28" stroke-width="1.4"/>'
+        '<g fill="#eef2f4" font-family="Space Grotesk,Plus Jakarta Sans,system-ui,sans-serif" font-size="16.5" font-weight="600" text-anchor="middle">'
+        f"{glyphs}"
+        "</g>"
+        '<text x="102" y="60.4" transform="rotate(-90 102 60.4)" fill="#e7bc89" '
+        'font-family="Space Grotesk,ui-monospace,sans-serif" font-size="6.4" font-weight="700" '
+        'letter-spacing="0.06em" text-anchor="middle" dominant-baseline="central">1749</text>'
         "</svg>"
     )
 
@@ -198,6 +230,7 @@ def render_header(data: dict, *, is_home: bool) -> str:
     <div class="container header-inner">
       <a class="brand-link" href="/" aria-label="1749 home">
         {brand_mark_svg()}
+        <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-wordmark">1749</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
@@ -213,7 +246,10 @@ def render_footer(data: dict) -> str:
     return f"""  <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-entity">
-        <strong>&copy; {site['copyright_year']} {esc(company['legal_name'])}</strong>
+        <div class="footer-brand">
+          {brand_mark_svg(56, 36, "footer-mark")}
+          <strong>&copy; {site['copyright_year']} {esc(company['legal_name'])}</strong>
+        </div>
         <span>
           Registered in {esc(company['jurisdiction'])} · Company No.
           <a href="{esc(company['companies_house_url'])}" target="_blank" rel="noopener noreferrer">{esc(company['company_number'])}</a>
@@ -349,7 +385,9 @@ def build_json_ld_graph(data: dict, *, base_url: str) -> dict:
                     "Marketing Mix Modelling",
                     "PyMC",
                     "PyMC-Marketing",
-                    "Incrementality testing",
+                    "CausalPy",
+                    "Geo-experiment and lift test design",
+                    "Incrementality testing platforms",
                     "Model Context Protocol (MCP)",
                     "AI Agents",
                     "Browser-native analytical software",
@@ -614,40 +652,24 @@ def build_home_html(
           </div>
         </div>
 
-        <aside class="bayes-panel" aria-label="Interactive Bayesian updating illustration">
-          <div class="bayes-panel-head">
-            <span class="bayes-kicker">Laplace · 1749 · Prior to Posterior</span>
-            <span id="bayes-obs-badge" class="bayes-obs-badge">n = 24 observations</span>
+        <aside id="dist-observatory" class="dist-observatory" data-dist="laplace" aria-label="Interactive three-dimensional probability distribution particle sculpture">
+          <div class="dist-hud-top">
+            <div class="dist-meta">
+              <span id="dist-kicker" class="dist-kicker">01 / 05 · Manifold</span>
+              <strong id="dist-name" class="dist-name">Laplace (1749)</strong>
+              <span id="dist-formula" class="dist-formula">p(r) &prop; exp(-r / b) · Cusp spire</span>
+            </div>
+            <button id="dist-toggle" class="dist-toggle" type="button" aria-pressed="false" aria-label="Pause distribution cycle">
+              <span class="dist-pulse" aria-hidden="true"></span>
+              <span id="dist-toggle-label">Live</span>
+            </button>
           </div>
-          <div class="bayes-canvas-wrap">
-            {render_hero_bayesian_svg(24)}
+          <div id="dist-stage" class="dist-stage">
+            {render_hero_laplace_fallback_svg()}
+            <canvas id="dist-canvas" class="dist-canvas" aria-hidden="true"></canvas>
+            <span class="dist-hint" aria-hidden="true">Drag to orbit · Click to morph</span>
           </div>
-          <div class="bayes-controls">
-            <div class="bayes-presets" role="group" aria-label="Evidence level presets">
-              <button type="button" class="bayes-preset" data-n="0" aria-pressed="false">Prior<br>n = 0</button>
-              <button type="button" class="bayes-preset" data-n="6" aria-pressed="false">Early<br>n = 6</button>
-              <button type="button" class="bayes-preset" data-n="24" aria-pressed="true">Calibrated<br>n = 24</button>
-              <button type="button" class="bayes-preset" data-n="60" aria-pressed="false">Lift-tested<br>n = 60</button>
-            </div>
-            <div class="bayes-slider-row">
-              <label class="bayes-slider-label" for="bayes-slider">Evidence (n)</label>
-              <input id="bayes-slider" class="bayes-slider" type="range" min="0" max="80" step="1" value="24" aria-label="Number of observations">
-            </div>
-          </div>
-          <div class="bayes-stats">
-            <div class="bayes-stat">
-              <span class="bayes-stat-label">Posterior mean</span>
-              <span id="bayes-mean-val" class="bayes-stat-value">2.34x</span>
-            </div>
-            <div class="bayes-stat">
-              <span class="bayes-stat-label">94% HDI</span>
-              <span id="bayes-hdi-val" class="bayes-stat-value">2.02x to 2.66x</span>
-            </div>
-            <div class="bayes-stat">
-              <span class="bayes-stat-label">Uncertainty</span>
-              <span id="bayes-width-val" class="bayes-stat-value">76% narrower</span>
-            </div>
-          </div>
+          <div class="dist-progress" aria-hidden="true"><span id="dist-progress-bar" class="dist-progress-bar"></span></div>
         </aside>
       </div>
     </section>
@@ -662,27 +684,6 @@ def build_home_html(
           </div>
           <div class="projects-grid">
 {project_cards_html}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ecosystem" class="chapter chapter--deferred" aria-labelledby="ecosystem-heading">
-      <div class="container">
-        <div class="chapter-surface">
-          <div class="chapter-head">
-            <p class="eyebrow">{esc(eco_section['eyebrow'])}</p>
-            <h2 id="ecosystem-heading" class="section-heading">{esc(eco_section['heading'])}</h2>
-            <p class="section-intro">{esc(eco_section['intro'])}</p>
-          </div>
-          <div class="ecosystem-grid">
-{"".join(eco_groups_html)}
-          </div>
-          <div class="agent-bar" aria-label="Machine-readable AI and MCP discovery endpoints">
-            <span class="agent-bar-label">For AI agents &amp; developers</span>
-            <div class="agent-bar-links">
-              {agent_chips}
-            </div>
           </div>
         </div>
       </div>
@@ -725,6 +726,27 @@ def build_home_html(
           </div>
           <div class="writing-grid">
           {writing_cards}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="chapter chapter--deferred" aria-labelledby="ecosystem-heading">
+      <div class="container">
+        <div class="chapter-surface">
+          <div class="chapter-head">
+            <p class="eyebrow">{esc(eco_section['eyebrow'])}</p>
+            <h2 id="ecosystem-heading" class="section-heading">{esc(eco_section['heading'])}</h2>
+            <p class="section-intro">{esc(eco_section['intro'])}</p>
+          </div>
+          <div class="ecosystem-grid">
+{"".join(eco_groups_html)}
+          </div>
+          <div class="agent-bar" aria-label="Machine-readable AI and MCP discovery endpoints">
+            <span class="agent-bar-label">For AI agents &amp; developers</span>
+            <div class="agent-bar-links">
+              {agent_chips}
+            </div>
           </div>
         </div>
       </div>
