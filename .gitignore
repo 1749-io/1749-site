@@ -1,0 +1,15 @@
+# Build output and local creative scratch
+_site/
+film/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

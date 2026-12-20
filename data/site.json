@@ -1,0 +1,1029 @@
+{
+  "site": {
+    "name": "1749",
+    "domain": "1749.io",
+    "base_url": "https://1749.io",
+    "lang": "en-GB",
+    "locale": "en_GB",
+    "title": "1749 | Bayesian Marketing Science, Custom Software, and AI Agents",
+    "description": "1749 Ltd. builds Bayesian marketing mix modelling software, custom browser-native analytical tools, and tool-grounded AI agents. Home of Simba, Simba MCP, and Room by Room.",
+    "theme_color": "#0a0e12",
+    "copyright_year": 2026,
+    "og_image": "/assets/og-1749.png",
+    "og_image_alt": "1749 Ltd. banner showing an illustrative Laplace Bayesian prior-to-posterior density curve with a 94% highest density interval."
+  },
+  "company": {
+    "legal_name": "1749 Ltd.",
+    "company_number": "14604901",
+    "founding_date": "2023",
+    "jurisdiction": "England and Wales",
+    "registered_office": "6 Swale Drive, Altrincham, England, WA14 4UD",
+    "companies_house_url": "https://find-and-update.company-information.service.gov.uk/company/14604901",
+    "founder": "Niall Oulton",
+    "founder_linkedin": "https://www.linkedin.com/in/nialloulton20",
+    "founder_github": "https://github.com/nialloulton",
+    "founder_people_url": "https://getsimba.ai/people/",
+    "github_org": "https://github.com/1749-io",
+    "contact_email": "info@1749.io",
+    "booking_url": "https://calendly.com/1749-info/",
+    "privacy_effective_date": "19 December 2026"
+  },
+  "nav": [
+    {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Directory",
+      "href": "#ecosystem"
+    },
+    {
+      "label": "Work we do",
+      "href": "#work"
+    },
+    {
+      "label": "Writing",
+      "href": "#writing"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "1749 Ltd. · Applied Science & Software",
+    "headline": "Bayesian marketing science, custom analytical software, and grounded AI agents.",
+    "lede": "1749 is a specialist quantitative studio founded by Niall Oulton. Most of our public work lives in dedicated products, MCP servers, and open-source repositories rather than on this page. Use the links below to go straight to what you need.",
+    "primary_cta": {
+      "label": "Explore projects",
+      "href": "#projects"
+    },
+    "secondary_cta": {
+      "label": "Start a conversation",
+      "href": "#contact"
+    }
+  },
+  "projects_section": {
+    "eyebrow": "Dedicated destinations",
+    "heading": "Public products and open-source projects",
+    "intro": "Each product maintains its own site, documentation, package registry, and release cadence."
+  },
+  "projects": [
+    {
+      "id": "simba",
+      "accent": "simba",
+      "eyebrow": "Commercial platform · Open-source MCP",
+      "name": "Simba",
+      "summary": "Bayesian marketing mix modelling, lift-test calibration, and constrained budget optimisation built on PyMC and PyMC-Marketing. Includes an MIT-licensed Model Context Protocol server so Claude, ChatGPT, Cursor, and custom agents can inspect studies and run scenarios against a real statistical engine.",
+      "primary_url": "https://getsimba.ai/",
+      "primary_label": "Visit getsimba.ai",
+      "chart": "simba",
+      "chart_alt": "Illustrative Bayesian response curve showing median incremental return, a 94% highest density interval band, and a half-saturation guide.",
+      "facts": [
+        "Built on PyMC & PyMC-Marketing",
+        "94% HDI uncertainty intervals & lift calibration",
+        "MIT-licensed MCP server on GitHub & PyPI"
+      ],
+      "secondary_links": [
+        {
+          "label": "Platform",
+          "href": "https://getsimba.ai/platform/"
+        },
+        {
+          "label": "Simba MCP",
+          "href": "https://getsimba.ai/mcp-server/"
+        },
+        {
+          "label": "Docs",
+          "href": "https://docs.simba-mmm.com/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/1749-io/simba-mcp"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/simba-mcp/"
+        }
+      ]
+    },
+    {
+      "id": "room-by-room",
+      "accent": "roombyroom",
+      "eyebrow": "Open-source AI agent · MIT licence",
+      "name": "Room by Room",
+      "summary": "An open-source AI architect that verifies millimetre geometry, door swings, walking clearances, beams, and seasonal heat in FreeCAD, Shapely, EnergyPlus, and Blender before rendering concept photographs or exporting IFC4 BIM handover packs. Ships with a zero-dependency MCP server.",
+      "primary_url": "https://roombyroom.1749.io/",
+      "primary_label": "Visit roombyroom.1749.io",
+      "chart": "roombyroom",
+      "chart_alt": "Illustrative millimetre architectural floorplan showing room envelope dimensions, a 90-degree door swing arc, a 900 mm clear walking route, and IFC4 clearance checks.",
+      "facts": [
+        "Zero-dependency MCP server on PyPI",
+        "FreeCAD, Shapely, EnergyPlus & Blender checks",
+        "ISO-10303-21 IFC4 BIM export & 3D gallery"
+      ],
+      "secondary_links": [
+        {
+          "label": "3D Gallery",
+          "href": "https://roombyroom.1749.io/3d-gallery/"
+        },
+        {
+          "label": "Playgrounds",
+          "href": "https://roombyroom.1749.io/playground/"
+        },
+        {
+          "label": "Walkthrough film",
+          "href": "https://youtu.be/-4anR28Lqd8"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/1749-io/room-by-room"
+        },
+        {
+          "label": "PyPI",
+          "href": "https://pypi.org/project/room-by-room/"
+        }
+      ]
+    }
+  ],
+  "ecosystem_section": {
+    "eyebrow": "Complete index",
+    "heading": "Across the 1749 ecosystem",
+    "intro": "Direct links to our commercial platform pages, public MCP servers, open-source repositories, interactive tools, and machine-readable agent indexes."
+  },
+  "ecosystem_groups": [
+    {
+      "id": "simba-links",
+      "title": "Simba & Bayesian MMM",
+      "links": [
+        {
+          "label": "Simba Platform",
+          "href": "https://getsimba.ai/platform/",
+          "meta": "getsimba.ai",
+          "detail": "Guided Bayesian MMM, scenario planning, and budget optimisation."
+        },
+        {
+          "label": "PyMC-Marketing UI",
+          "href": "https://getsimba.ai/pymc-marketing/",
+          "meta": "getsimba.ai",
+          "detail": "How Simba builds on PyMC and pinned PyMC-Marketing plugins."
+        },
+        {
+          "label": "Incrementality & Lift Calibration",
+          "href": "https://getsimba.ai/incrementality/",
+          "meta": "getsimba.ai",
+          "detail": "Combine geo-experiments and lift tests with Bayesian MMM."
+        },
+        {
+          "label": "Custom Models & Advisory",
+          "href": "https://getsimba.ai/custom-models/",
+          "meta": "getsimba.ai",
+          "detail": "Bespoke multi-market PyMC models deployed into Simba."
+        },
+        {
+          "label": "Pricing & 28-Day Free Trial",
+          "href": "https://getsimba.ai/plans/",
+          "meta": "getsimba.ai",
+          "detail": "Platform, AI Agent MCP, and enterprise plans."
+        },
+        {
+          "label": "Trust, Security & Procurement",
+          "href": "https://getsimba.ai/trust/",
+          "meta": "getsimba.ai",
+          "detail": "EU hosting, encryption, subprocessor register, and order forms."
+        }
+      ]
+    },
+    {
+      "id": "open-source-mcp",
+      "title": "Open-Source & MCP Servers",
+      "links": [
+        {
+          "label": "simba-mcp (GitHub · MIT)",
+          "href": "https://github.com/1749-io/simba-mcp",
+          "meta": "github.com",
+          "detail": "Open-source MCP server connecting AI assistants to Simba MMM."
+        },
+        {
+          "label": "simba-mcp (PyPI)",
+          "href": "https://pypi.org/project/simba-mcp/",
+          "meta": "pypi.org",
+          "detail": "Run locally with uvx simba-mcp --demo or pip install simba-mcp."
+        },
+        {
+          "label": "Try Simba MCP Without Signup",
+          "href": "https://docs.simba-mmm.com/docs/integrations/try-the-mcp.html",
+          "meta": "docs.simba-mmm.com",
+          "detail": "Connect Claude or ChatGPT to the read-only synthetic sandbox."
+        },
+        {
+          "label": "room-by-room (GitHub · MIT)",
+          "href": "https://github.com/1749-io/room-by-room",
+          "meta": "github.com",
+          "detail": "Grounded AI architect with CAD, physics, and IFC4 verification."
+        },
+        {
+          "label": "room-by-room (PyPI)",
+          "href": "https://pypi.org/project/room-by-room/",
+          "meta": "pypi.org",
+          "detail": "Run the stdio MCP server with uvx room-by-room mcp."
+        },
+        {
+          "label": "pymc-marketing-sweep (GitHub)",
+          "href": "https://github.com/1749-io/pymc-marketing-sweep",
+          "meta": "github.com",
+          "detail": "Reproducible hierarchical MMM prior-sweep case study and code."
+        }
+      ]
+    },
+    {
+      "id": "tools-media-profiles",
+      "title": "Tools, Films & Profiles",
+      "links": [
+        {
+          "label": "Room by Room 3D & IFC4 Gallery",
+          "href": "https://roombyroom.1749.io/3d-gallery/",
+          "meta": "roombyroom.1749.io",
+          "detail": "Inspect interactive 3D rooms and verified BIM geometry in browser."
+        },
+        {
+          "label": "Floor Plan Tracer & Calculators",
+          "href": "https://roombyroom.1749.io/playground/",
+          "meta": "roombyroom.1749.io",
+          "detail": "Browser playgrounds for tracing plans, lighting wet zones, and budgets."
+        },
+        {
+          "label": "Simba Documentation",
+          "href": "https://docs.simba-mmm.com/",
+          "meta": "docs.simba-mmm.com",
+          "detail": "Platform guide, study recipes, MCP setup, and security docs."
+        },
+        {
+          "label": "Simba Product Films",
+          "href": "https://getsimba.ai/videos/",
+          "meta": "getsimba.ai",
+          "detail": "Short walkthrough films of the platform, MCP workflows, and custom models."
+        },
+        {
+          "label": "1749 GitHub Organisation",
+          "href": "https://github.com/1749-io",
+          "meta": "github.com",
+          "detail": "All public open-source repositories maintained by 1749 Ltd."
+        },
+        {
+          "label": "Niall Oulton (People & LinkedIn)",
+          "href": "https://getsimba.ai/people/",
+          "meta": "getsimba.ai",
+          "detail": "Founder background, partners, and LinkedIn profile."
+        }
+      ]
+    }
+  ],
+  "agent_endpoints": [
+    {
+      "label": "llms.txt",
+      "href": "/llms.txt",
+      "external": false
+    },
+    {
+      "label": "llms-full.txt",
+      "href": "/llms-full.txt",
+      "external": false
+    },
+    {
+      "label": "index.md",
+      "href": "/index.md",
+      "external": false
+    },
+    {
+      "label": "mcp.json",
+      "href": "/.well-known/mcp.json",
+      "external": false
+    },
+    {
+      "label": "agent-card.json",
+      "href": "/.well-known/agent-card.json",
+      "external": false
+    },
+    {
+      "label": "Simba llms.txt",
+      "href": "https://getsimba.ai/llms.txt",
+      "external": true
+    },
+    {
+      "label": "Room by Room llms.txt",
+      "href": "https://roombyroom.1749.io/llms.txt",
+      "external": true
+    }
+  ],
+  "mcp_servers": [
+    {
+      "id": "simba-mcp",
+      "name": "Simba MCP",
+      "description": "Open-source Model Context Protocol server for Bayesian marketing mix modelling on PyMC-Marketing and Simba. Inspect datasets, author versioned Study recipes, review 94% HDI diagnostics, optimise budgets, and compare scenarios.",
+      "license": "MIT",
+      "homepage": "https://getsimba.ai/mcp-server/",
+      "documentation": "https://docs.simba-mmm.com/docs/integrations/simba-mcp.html",
+      "sandbox_guide": "https://docs.simba-mmm.com/docs/integrations/try-the-mcp.html",
+      "sandbox_endpoint": "https://demo.simba-mmm.com/mcp/demo",
+      "repository": "https://github.com/1749-io/simba-mcp",
+      "pypi": "https://pypi.org/project/simba-mcp/",
+      "quickstart_command": "uvx simba-mcp --demo",
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ]
+    },
+    {
+      "id": "room-by-room",
+      "name": "Room by Room MCP",
+      "description": "Zero-dependency Model Context Protocol server for physics-verified AI architecture and home renovation: millimetre geometry, door swings, walking clearances, FreeCAD/Shapely/EnergyPlus/Blender verification, and ISO-10303-21 IFC4 BIM export.",
+      "license": "MIT",
+      "homepage": "https://roombyroom.1749.io/",
+      "documentation": "https://roombyroom.1749.io/llms.txt",
+      "repository": "https://github.com/1749-io/room-by-room",
+      "pypi": "https://pypi.org/project/room-by-room/",
+      "quickstart_command": "uvx room-by-room mcp",
+      "transports": [
+        "stdio"
+      ]
+    }
+  ],
+  "work_section": {
+    "eyebrow": "Work we do",
+    "heading": "Direct consultancy and custom engineering",
+    "intro": "Alongside our own products, we take on focused technical engagements for brands, agencies, and data teams. Select a practice area to review scope and typical deliverables."
+  },
+  "disciplines": [
+    {
+      "id": "bayesian-mmm",
+      "index": "01",
+      "short_label": "Bayesian marketing science",
+      "kicker": "01 / Bayesian marketing science",
+      "heading": "Custom PyMC models for complex measurement problems.",
+      "body": "When off-the-shelf marketing mix models flatten long-term brand demand or miss multi-market structure, we build bespoke hierarchical Bayesian models, two-stage brand workflows, and incrementality calibration programmes in PyMC and PyMC-Marketing. Models can deploy directly into Simba or into your own stack.",
+      "note": "Typical engagements run from focused model audits through to full multi-market builds with team handover.",
+      "related_links": [
+        {
+          "label": "Simba Custom Models",
+          "href": "https://getsimba.ai/custom-models/"
+        },
+        {
+          "label": "Long-Term Brand VARX Guide",
+          "href": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/"
+        }
+      ],
+      "list_heading": "Typical deliverables",
+      "items": [
+        {
+          "code": "hierarchical_mmm",
+          "title": "Hierarchical and multi-market MMM",
+          "detail": "Pool statistical strength across markets, regions, or product lines with explicit posterior uncertainty."
+        },
+        {
+          "code": "brand_and_lift",
+          "title": "Long-term brand and lift calibration",
+          "detail": "Combine time-varying baselines, VARX brand tracking, and geo-experiment lift tests so short-term models do not zero out brand spend."
+        },
+        {
+          "code": "model_audit",
+          "title": "Methodology audit and enablement",
+          "detail": "Review existing priors, diagnostics, and optimisation constraints with reproducible notebooks and direct team working sessions."
+        }
+      ]
+    },
+    {
+      "id": "browser-analytics",
+      "index": "02",
+      "short_label": "Browser-native analytics software",
+      "kicker": "02 / Browser-native analytics software",
+      "heading": "Analytical web applications without heavy server estates.",
+      "body": "We design and engineer specialist planning, forecasting, geospatial, and statistical tools in TypeScript and Web Workers. Fragile spreadsheets and legacy R or Shiny services are replaced with fast, reproducible browser software verified against reference statistical fixtures.",
+      "note": "Built for analysts who need local-first speed, clean file exchange, and deterministic numerical parity.",
+      "related_links": [
+        {
+          "label": "Room by Room Browser Playgrounds",
+          "href": "https://roombyroom.1749.io/playground/"
+        },
+        {
+          "label": "Simba Platform Tour",
+          "href": "https://getsimba.ai/tour/"
+        }
+      ],
+      "list_heading": "Typical deliverables",
+      "items": [
+        {
+          "code": "legacy_migration",
+          "title": "Legacy R, Shiny, and spreadsheet modernisation",
+          "detail": "Migrate high-value analytical apps into maintainable TypeScript codebases with strict types and automated browser tests."
+        },
+        {
+          "code": "worker_compute",
+          "title": "Client-side numerical engines",
+          "detail": "Run regressions, distributions, and constrained optimisations in Web Workers with zero Python or R runtime required."
+        },
+        {
+          "code": "reproducible_io",
+          "title": "Reproducible workspaces and QA",
+          "detail": "Import CSV, Excel, and structured datasets cleanly, export portable project files, and lock behaviour with numerical golden fixtures."
+        }
+      ]
+    },
+    {
+      "id": "grounded-agents",
+      "index": "03",
+      "short_label": "Grounded AI agents and MCP",
+      "kicker": "03 / Grounded AI agents and MCP",
+      "heading": "AI assistants wired to deterministic domain engines.",
+      "body": "Language models should orchestrate workflows and explain evidence, not fabricate regressions or ignore physical constraints. We design governed Model Context Protocol (MCP) servers, isolated automated review pipelines, and evaluation suites that keep AI agents honest.",
+      "note": "Proven in production across Simba MCP, Room by Room's CAD and physics MCP server, and Simba's Kestrel lifecycle governance service.",
+      "related_links": [
+        {
+          "label": "Simba MCP Overview",
+          "href": "https://getsimba.ai/mcp-server/"
+        },
+        {
+          "label": "How Kestrel Governs Simba",
+          "href": "https://getsimba.ai/blog/kestrel-powered-by-daimon/"
+        }
+      ],
+      "list_heading": "Typical deliverables",
+      "items": [
+        {
+          "code": "mcp_contracts",
+          "title": "Custom Model Context Protocol servers",
+          "detail": "Expose internal statistical models, databases, or engineering solvers to Claude, ChatGPT, and coding agents through typed, permissioned tools."
+        },
+        {
+          "code": "audit_pipelines",
+          "title": "Fail-closed review and audit agents",
+          "detail": "Build isolated, read-only automated reviewers with deterministic guardrails, claim verification, and explicit human approval gates."
+        },
+        {
+          "code": "agent_evals",
+          "title": "Automated evaluation suites",
+          "detail": "Measure tool selection, numerical fidelity, and failure modes across golden test cases before changes reach users."
+        }
+      ]
+    }
+  ],
+  "writing_section": {
+    "eyebrow": "Selected technical writing",
+    "heading": "Research, case studies, and engineering notes",
+    "intro": "Active technical writing now lives on the Simba blog and Room by Room case-study pages rather than on a separate blog here.",
+    "all_posts_url": "https://getsimba.ai/blog/",
+    "rss_url": "https://getsimba.ai/feed.xml"
+  },
+  "featured_writing": [
+    {
+      "date": "Dec 2026",
+      "topic": "AI Governance",
+      "title": "How Kestrel governs the software lifecycle at Simba",
+      "summary": "How an always-on agent governance service built on Daimon reviews changes, investigates incidents, and runs recurring audits across six repositories.",
+      "href": "https://getsimba.ai/blog/kestrel-powered-by-daimon/",
+      "source": "getsimba.ai"
+    },
+    {
+      "date": "Dec 2026",
+      "topic": "Agentic MMM",
+      "title": "How Marketing Mix Modeling Agents Compare Models in Simba Studies",
+      "summary": "Connecting external agents through Simba MCP to shared studies, immutable recipe revisions, and quality policies while keeping human approval intact.",
+      "href": "https://getsimba.ai/blog/marketing-mix-modeling-agents/",
+      "source": "getsimba.ai"
+    },
+    {
+      "date": "Oct 2026",
+      "topic": "Bayesian Inference",
+      "title": "Lift Tests Are Likelihood Observations, Not Priors",
+      "summary": "Why geo-experiments and incrementality tests belong in the model likelihood rather than being hand-tuned into prior distributions.",
+      "href": "https://getsimba.ai/blog/lift-tests-likelihood-observations-bayesian-mmm/",
+      "source": "getsimba.ai"
+    },
+    {
+      "date": "Aug 2026",
+      "topic": "Open Research",
+      "title": "When Your MMM Won't Mix: Predict the Better Prior",
+      "summary": "Diagnosing and fixing badly mixing hierarchical MMMs with prior sweeps, paired with the open-source pymc-marketing-sweep repository.",
+      "href": "https://getsimba.ai/blog/mmm-prior-sweep-pymc-marketing/",
+      "source": "getsimba.ai"
+    },
+    {
+      "date": "Aug 2026",
+      "topic": "Long-Term Brand",
+      "title": "Brand ROI Isn't Zero: Long-Term Measurement with Bayesian VARX",
+      "summary": "The modern PyMC-Marketing 1.0 implementation of the two-stage evolving baseline and VARX workflow first proposed on 1749 in 2023.",
+      "href": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/",
+      "source": "getsimba.ai"
+    },
+    {
+      "date": "Case Study",
+      "topic": "Grounded AI CAD",
+      "title": "Ryecroft Road & Orchard Fold: Physics-Verified AI Architecture",
+      "summary": "Worked renovation packs built by Room by Room from real floor plans, verified in FreeCAD, EnergyPlus, and Blender before concept rendering.",
+      "href": "https://roombyroom.1749.io/case-studies/ryecroft-road/",
+      "source": "roombyroom.1749.io"
+    }
+  ],
+  "about": {
+    "eyebrow": "About 1749 Ltd.",
+    "heading": "Applied probability, built to hold up under scrutiny",
+    "paragraphs": [
+      "1749 takes its name from the birth year of Pierre-Simon Laplace (1749 to 1827), whose work laid the foundations of Bayesian inference and quantitative reasoning under uncertainty.",
+      "Founded by Niall Oulton after more than 15 years in marketing analytics and statistics, 1749 Ltd. operates as a focused UK company building both commercial platforms and specialist client software."
+    ],
+    "principles": [
+      {
+        "title": "Verify the maths before the presentation",
+        "detail": "Posterior intervals, reference numerical fixtures, and deterministic checks come before polished narratives."
+      },
+      {
+        "title": "Open standards over black boxes",
+        "detail": "We build on transparent ecosystems including PyMC, PyMC-Marketing, TypeScript, IFC4, and the Model Context Protocol so clients own their stack."
+      },
+      {
+        "title": "Direct access to the builders",
+        "detail": "Engagements are led and delivered directly by the marketing scientists and engineers writing the models and code."
+      }
+    ]
+  },
+  "faq_section": {
+    "eyebrow": "Questions & answers",
+    "heading": "Common questions about 1749",
+    "items": [
+      {
+        "question": "How does 1749 Ltd. relate to Simba and Room by Room?",
+        "answer": "1749 Ltd. is the UK company (Company No. 14604901) founded by Niall Oulton. Simba (getsimba.ai) is 1749's commercial Bayesian marketing mix modelling platform and MIT-licensed MCP server. Room by Room (roombyroom.1749.io) is an open-source MIT-licensed AI architecture and CAD/physics MCP project maintained under the 1749-io GitHub organisation."
+      },
+      {
+        "question": "Can AI assistants connect directly to 1749's tools via MCP?",
+        "answer": "Yes. Both Simba MCP (pip or uvx simba-mcp --demo, plus a no-signup read-only synthetic sandbox at demo.simba-mmm.com/mcp/demo) and Room by Room MCP (uvx room-by-room mcp) are open-source MIT-licensed Model Context Protocol servers compatible with Claude, ChatGPT, Cursor, Codex, and custom agents. Machine-readable endpoints are indexed at 1749.io/.well-known/mcp.json and 1749.io/llms.txt."
+      },
+      {
+        "question": "What direct consultancy and engineering work does 1749 take on?",
+        "answer": "Alongside operating Simba, 1749 delivers custom hierarchical Bayesian marketing mix models in PyMC and PyMC-Marketing, browser-native analytical TypeScript software (including modernising legacy R, Shiny, and spreadsheet workflows), and custom MCP servers, agent governance pipelines, and evaluation suites."
+      },
+      {
+        "question": "Where did the older 1749.io blog articles and tools move?",
+        "answer": "Active Bayesian marketing mix modelling guides and research articles now live on the Simba blog at getsimba.ai/blog/. Key historical links, including the 2023 long-term marketing effectiveness article, redirect automatically to their updated equivalents so existing references remain intact."
+      },
+      {
+        "question": "Should I go to getsimba.ai or contact 1749 directly?",
+        "answer": "If you want to start a 28-day Simba platform trial, test Simba MCP, or review Simba pricing and trust documentation, go straight to getsimba.ai. For bespoke Bayesian modelling, custom analytical web applications, or AI agent engineering, email info@1749.io or book an introductory call via calendly.com/1749-info/."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "Start a conversation",
+    "body": "For bespoke Bayesian modelling, custom analytical software, or grounded AI agent engineering, email us directly or book a short introductory call. For Simba product trials and walkthroughs, head straight to getsimba.ai.",
+    "primary_cta": "Book an introductory call",
+    "secondary_cta": "Email info@1749.io",
+    "simba_cta": "Go to Simba"
+  },
+  "redirects": [
+    {
+      "from": "/privacy-policy",
+      "to": "/privacy/",
+      "title": "Privacy Notice | 1749 Ltd.",
+      "note": "Redirecting to the current 1749 Ltd. privacy notice."
+    },
+    {
+      "from": "/use",
+      "to": "/#projects",
+      "title": "Projects | 1749",
+      "note": "Public products and open-source projects are now listed on the 1749 homepage."
+    },
+    {
+      "from": "/our-tech",
+      "to": "/#projects",
+      "title": "Projects | 1749",
+      "note": "Redirecting to current 1749 projects."
+    },
+    {
+      "from": "/learn",
+      "to": "https://getsimba.ai/blog/",
+      "title": "Marketing Science Blog | Simba",
+      "note": "Active marketing mix modelling articles now live on the Simba blog."
+    },
+    {
+      "from": "/do",
+      "to": "/#work",
+      "title": "Work we do | 1749",
+      "note": "Redirecting to direct consultancy and custom engineering."
+    },
+    {
+      "from": "/full-suite",
+      "to": "/#work",
+      "title": "Work we do | 1749",
+      "note": "Redirecting to current 1749 services."
+    },
+    {
+      "from": "/bayesian-mmm-1",
+      "to": "https://getsimba.ai/",
+      "title": "Simba | Bayesian Marketing Mix Modelling",
+      "note": "Redirecting to Simba, 1749's Bayesian MMM platform."
+    },
+    {
+      "from": "/sales-cycle-mmm",
+      "to": "/#work",
+      "title": "Bayesian Marketing Science | 1749",
+      "note": "Redirecting to custom Bayesian marketing science."
+    },
+    {
+      "from": "/brand-mmm",
+      "to": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/",
+      "title": "Long-Term Brand Measurement | Simba",
+      "note": "Redirecting to our long-term brand measurement guide."
+    },
+    {
+      "from": "/tactical-mmm",
+      "to": "/#work",
+      "title": "Bayesian Marketing Science | 1749",
+      "note": "Redirecting to custom Bayesian marketing science."
+    },
+    {
+      "from": "/bayesian-decision-making",
+      "to": "/#work",
+      "title": "Bayesian Marketing Science | 1749",
+      "note": "Redirecting to current 1749 services."
+    },
+    {
+      "from": "/custom-model-building",
+      "to": "/#work",
+      "title": "Custom Model Building | 1749",
+      "note": "Redirecting to custom Bayesian marketing science."
+    },
+    {
+      "from": "/custom-project-management",
+      "to": "/#work",
+      "title": "Work we do | 1749",
+      "note": "Redirecting to current 1749 services."
+    },
+    {
+      "from": "/custom-software-dev",
+      "to": "/#work",
+      "title": "Custom Software Engineering | 1749",
+      "note": "Redirecting to custom analytical software engineering."
+    },
+    {
+      "from": "/training",
+      "to": "/#work",
+      "title": "Team Enablement | 1749",
+      "note": "Redirecting to current 1749 services."
+    },
+    {
+      "from": "/team-support",
+      "to": "/#work",
+      "title": "Team Support | 1749",
+      "note": "Redirecting to current 1749 services."
+    },
+    {
+      "from": "/about",
+      "to": "/#about",
+      "title": "About 1749 Ltd.",
+      "note": "Redirecting to the About section on 1749.io."
+    },
+    {
+      "from": "/mission-1",
+      "to": "/#about",
+      "title": "About 1749 Ltd.",
+      "note": "Redirecting to the About section on 1749.io."
+    },
+    {
+      "from": "/values",
+      "to": "/#about",
+      "title": "About 1749 Ltd.",
+      "note": "Redirecting to the About section on 1749.io."
+    },
+    {
+      "from": "/partnerships",
+      "to": "https://getsimba.ai/partners/",
+      "title": "Simba Partners",
+      "note": "Redirecting to the Simba partners page."
+    },
+    {
+      "from": "/csr",
+      "to": "/#about",
+      "title": "About 1749 Ltd.",
+      "note": "Redirecting to the About section on 1749.io."
+    },
+    {
+      "from": "/contact",
+      "to": "/#contact",
+      "title": "Contact 1749 Ltd.",
+      "note": "Redirecting to the Contact section on 1749.io."
+    },
+    {
+      "from": "/get-started",
+      "to": "/",
+      "title": "1749",
+      "note": "Redirecting to the 1749 homepage."
+    },
+    {
+      "from": "/downloads",
+      "to": "/",
+      "title": "1749",
+      "note": "Redirecting to the 1749 homepage."
+    },
+    {
+      "from": "/rfp-guide",
+      "to": "https://getsimba.ai/",
+      "title": "Simba",
+      "note": "Redirecting to Simba."
+    },
+    {
+      "from": "/page-silo",
+      "to": "/",
+      "title": "1749",
+      "note": "Redirecting to the 1749 homepage."
+    },
+    {
+      "from": "/learn/f/cricket-data-science-and-the-perfect-team-balance",
+      "to": "/#writing",
+      "title": "Selected Technical Writing | 1749",
+      "note": "Active technical writing now lives on getsimba.ai/blog/ and 1749.io."
+    },
+    {
+      "from": "/learn/f/a-deep-dive-into-reach-exposures-and-grps-in-advertising",
+      "to": "https://getsimba.ai/blog/beyond-spend-reach-grps-exposures-mmm/",
+      "title": "Moved to Beyond Spend: Modeling Reach, Exposures, and GRPs in MMM on Simba",
+      "note": "Consolidated 2026 guide to GRPs, unique reach curves, and CPM inflation in MMM."
+    },
+    {
+      "from": "/learn/f/embracing-growth-1749-joins-the-ipa-accelerator-scheme",
+      "to": "/#about",
+      "title": "About 1749 Ltd.",
+      "note": "Redirecting to the current company overview on 1749.io."
+    },
+    {
+      "from": "/learn/f/optimizing-marketing-mix-models-variable-transformations",
+      "to": "https://getsimba.ai/blog/adstock-decay-media-saturation-curves-mmm/",
+      "title": "Moved to Adstock Decay and Media Saturation Curves on Simba",
+      "note": "Superseded by the updated adstock and media saturation guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/enhancing-marketing-mix-models-beyond-spend",
+      "to": "https://getsimba.ai/blog/beyond-spend-reach-grps-exposures-mmm/",
+      "title": "Moved to Beyond Spend: Modeling Reach, Exposures, and GRPs in MMM on Simba",
+      "note": "Consolidated 2026 guide to modeling impressions, GRPs, and non-spend drivers in MMM."
+    },
+    {
+      "from": "/learn/f/simba-marketing-mix-modeling-saas-required-file-structure",
+      "to": "https://getsimba.ai/blog/prepare-data-for-marketing-mix-modeling/",
+      "title": "Moved to How to Prepare Data for Marketing Mix Modeling on Simba",
+      "note": "Superseded by the updated Simba data preparation guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/uncertainty-in-marketing-mix-modeling-optimizing-sales",
+      "to": "https://getsimba.ai/blog/goal-seeking-mmm-budget-optimization/",
+      "title": "Moved to Goal-Seeking MMM Budget Optimization on Simba",
+      "note": "Superseded by the updated Bayesian budget optimization guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/the-crucial-role-of-long-term-marketing-for-business-success",
+      "to": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/",
+      "title": "Moved to Long-Term Brand Measurement on Simba",
+      "note": "Superseded by the updated long-term brand measurement guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/the-art-of-flexibility-in-marketing-analytics-a-1749-perspective",
+      "to": "/#work",
+      "title": "Work we do | 1749",
+      "note": "Redirecting to current 1749 consultancy and custom engineering services."
+    },
+    {
+      "from": "/learn/f/meet-the-1749-analytics-assistant-your-expert-in-analytics",
+      "to": "https://getsimba.ai/mcp-server/",
+      "title": "Simba MCP Server | AI Agents for Bayesian MMM",
+      "note": "The legacy assistant has been superseded by Simba MCP and grounded AI workflows."
+    },
+    {
+      "from": "/learn/f/hyper-local-geo-spatial-marketing-effectiveness-measurement",
+      "to": "https://getsimba.ai/blog/hyperlocal-geospatial-marketing-mix-modeling/",
+      "title": "Moved to Hyperlocal Geospatial Marketing Mix Modeling on Simba",
+      "note": "Updated 2026 guide to spatial Gaussian Process pooling across store catchments."
+    },
+    {
+      "from": "/learn/f/improving-media-efficiency-by-15%-for-a-global-tourist-board",
+      "to": "https://getsimba.ai/blog/tourism-marketing-mix-modeling-case-study/",
+      "title": "Moved to Tourism Marketing Mix Modeling Case Study on Simba",
+      "note": "Updated 2026 multi-market tourism MMM worked example using delayed adstock and budget reallocation."
+    },
+    {
+      "from": "/learn/f/in-housing-your-marketing-analytics-measurement",
+      "to": "https://getsimba.ai/blog/in-housing-marketing-mix-modeling/",
+      "title": "Moved to In-Housing Marketing Mix Modeling on Simba",
+      "note": "Consolidated 2026 90-day roadmap for bringing marketing mix modeling in-house."
+    },
+    {
+      "from": "/learn/f/marketing-mix-modeling-in-a-modern-era-time-varying-parameters",
+      "to": "https://getsimba.ai/blog/time-varying-parameters-bayesian-mmm/",
+      "title": "Moved to Time-Varying Parameters in Bayesian MMM on Simba",
+      "note": "Updated 2026 guide covering Hilbert Space Gaussian Processes in PyMC-Marketing."
+    },
+    {
+      "from": "/learn/f/understanding-key-metrics-rhat",
+      "to": "https://getsimba.ai/blog/rhat-1-01-convergence-threshold/",
+      "title": "Moved to How 1.01 Became an R-hat Threshold on Simba",
+      "note": "Superseded by the updated Bayesian convergence and R-hat diagnostic guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/quantifying-retail-media-impact-with-causalpy-causal-inference",
+      "to": "https://getsimba.ai/blog/retail-media-incrementality-causalpy/",
+      "title": "Moved to Quantifying Retail Media Incrementality with CausalPy on Simba",
+      "note": "Updated 2026 guide covering Bayesian synthetic control in CausalPy and Simba lift calibration."
+    },
+    {
+      "from": "/learn/f/bayesian-hierarchical-models-marketing-mix-models-mmm",
+      "to": "https://getsimba.ai/blog/hierarchical-mmm-missing-kpi-national-regional-media/",
+      "title": "Moved to Hierarchical MMM on Simba",
+      "note": "Superseded by the updated hierarchical multi-market MMM guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/ai-marketing-analytics-a-perspective",
+      "to": "https://getsimba.ai/blog/marketing-mix-modeling-agents/",
+      "title": "Moved to Marketing Mix Modeling Agents on Simba",
+      "note": "Updated writing on AI agents and marketing analytics lives on the Simba blog."
+    },
+    {
+      "from": "/learn/f/the-data-generating-process-choosing-the-right-mmm-vendor",
+      "to": "https://getsimba.ai/blog/choosing-marketing-mix-modeling-platform/",
+      "title": "Moved to Choosing a Marketing Mix Modeling Platform on Simba",
+      "note": "Superseded by the updated MMM platform comparison guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/performance-brand-marketing-and-the-power-of-the-long-term",
+      "to": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/",
+      "title": "Moved to Long-Term Brand Measurement on Simba",
+      "note": "Superseded by the updated long-term brand measurement guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/in-housing-your-marketing-effectiveness-measurement",
+      "to": "https://getsimba.ai/blog/in-housing-marketing-mix-modeling/",
+      "title": "Moved to In-Housing Marketing Mix Modeling on Simba",
+      "note": "Consolidated 2026 90-day roadmap for bringing marketing mix modeling in-house."
+    },
+    {
+      "from": "/learn/f/adaptive-analytics-in-marketing-thompson-sampling",
+      "to": "https://getsimba.ai/blog/",
+      "title": "Marketing Science Blog | Simba",
+      "note": "Active marketing science articles now live on the Simba blog."
+    },
+    {
+      "from": "/learn/f/optimising-marketing-spend-for-growth-in-economic-instability",
+      "to": "https://getsimba.ai/blog/marketing-mix-modeling-business-case/",
+      "title": "Moved to Building an MMM Business Case on Simba",
+      "note": "Redirecting to current budget optimization and MMM business-case writing on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/a-comprehensive-guide-to-bayesian-marketing-mix-modeling",
+      "to": "https://getsimba.ai/blog/bayesian-mmm-explained/",
+      "title": "Moved to Bayesian MMM Explained on Simba",
+      "note": "Superseded by the updated Bayesian MMM guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/navigating-the-digital-media-landscape-thompson-sampling",
+      "to": "https://getsimba.ai/blog/",
+      "title": "Marketing Science Blog | Simba",
+      "note": "Active marketing science articles now live on the Simba blog."
+    },
+    {
+      "from": "/learn/f/revolutionising-marketing-mix-models-introducing-autommm",
+      "to": "https://getsimba.ai/platform/",
+      "title": "Simba Platform | Bayesian Marketing Mix Modeling",
+      "note": "The legacy automated MMM tool has been superseded by the Simba Bayesian MMM platform."
+    },
+    {
+      "from": "/learn/f/exploring-pymc-marketing-a-powerful-open-source-tool",
+      "to": "https://getsimba.ai/blog/pymc-marketing-1-0/",
+      "title": "Moved to PyMC-Marketing 1.0 on Simba",
+      "note": "Superseded by the updated PyMC-Marketing 1.0 guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/introducing-the-1749-analytics-toolbox",
+      "to": "https://getsimba.ai/",
+      "title": "Simba | Bayesian Marketing Mix Modeling",
+      "note": "Legacy 1749 analytics tools have moved into Simba and open-source repositories."
+    },
+    {
+      "from": "/learn/f/asynchronous-model-fitting-in-bayesian-marketing-mix-models",
+      "to": "https://getsimba.ai/blog/reproducible-mmm-studies/",
+      "title": "Moved to Reproducible MMM Studies on Simba",
+      "note": "Redirecting to current Bayesian MMM workflow engineering on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/the-delphi-method-for-bayesian-marketing-mix-modelling",
+      "to": "https://getsimba.ai/blog/delphi-method-bayesian-mmm-priors/",
+      "title": "Moved to Using the Delphi Method to Set Bayesian MMM Priors on Simba",
+      "note": "Updated 2026 guide to two-round anonymous prior elicitation and model-space scaling."
+    },
+    {
+      "from": "/learn/f/introducing-the-bass-diffusion-model-tool-by-1749",
+      "to": "https://getsimba.ai/blog/bass-model-new-product-launch-forecast/",
+      "title": "Moved to Forecasting a Product Launch With No Sales History on Simba",
+      "note": "Superseded by the updated Bass diffusion forecasting guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/attribution-isnt-dead-enhancing-measurement-using-bayes-rule",
+      "to": "https://getsimba.ai/blog/unifying-mmm-lift-tests-attribution-weekly-budgets/",
+      "title": "Moved to Unifying MMM, Lift Tests, and Attribution on Simba",
+      "note": "Superseded by the updated measurement triangulation guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/bayesian-marketing-mix-modelling-granular-tactical-insights",
+      "to": "https://getsimba.ai/blog/mmm-to-target-roas-cpa-bid-targets/",
+      "title": "Moved to MMM to Target ROAS and CPA Bid Targets on Simba",
+      "note": "Redirecting to current tactical MMM optimization writing on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/quantifying-uncertainty-in-marketing-performance",
+      "to": "https://getsimba.ai/blog/bayesian-mmm-explained/",
+      "title": "Moved to Bayesian MMM Explained on Simba",
+      "note": "Superseded by the updated Bayesian MMM uncertainty and 94% HDI guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/measuring-marketing-effectiveness-over-the-long-term",
+      "to": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/",
+      "title": "Moved to Long-Term Brand Measurement on Simba",
+      "note": "Superseded by the updated PyMC-Marketing 1.0 Bayesian VARX long-term brand walkthrough on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/quantile-regression-for-marketing-mix-modelling-beyond-bau",
+      "to": "https://getsimba.ai/custom-models/",
+      "title": "Custom Bayesian Models | Simba",
+      "note": "Redirecting to custom marketing science modeling on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/bayesian-marketing-mix-modelling-in-measuring-effectiveness",
+      "to": "https://getsimba.ai/blog/bayesian-mmm-explained/",
+      "title": "Moved to Bayesian MMM Explained on Simba",
+      "note": "Superseded by the updated Bayesian MMM guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/harnessing-the-power-of-data-to-achieve-ad-net-zero",
+      "to": "https://getsimba.ai/blog/",
+      "title": "Marketing Science Blog | Simba",
+      "note": "Active marketing science articles now live on the Simba blog."
+    },
+    {
+      "from": "/learn/f/the-importance-of-sustainability-in-advertising",
+      "to": "https://getsimba.ai/blog/",
+      "title": "Marketing Science Blog | Simba",
+      "note": "Active marketing science articles now live on the Simba blog."
+    },
+    {
+      "from": "/learn/f/linear-vs-median-regression-in-marketing-mix-modelling",
+      "to": "https://getsimba.ai/custom-models/",
+      "title": "Custom Bayesian Models | Simba",
+      "note": "Redirecting to custom marketing science modeling on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/measuring-the-success-of-your-marketing-campaigns",
+      "to": "https://getsimba.ai/blog/bayesian-mmm-explained/",
+      "title": "Moved to Bayesian MMM Explained on Simba",
+      "note": "Redirecting to the current campaign measurement guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/using-bayesian-decision-making-to-optimise-media-budgets",
+      "to": "https://getsimba.ai/blog/portfolio-mmm-budget-optimization/",
+      "title": "Moved to Portfolio Budget Optimization on Simba",
+      "note": "Superseded by the updated Bayesian media budget optimization guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/strategies-for-effective-marketing-in-a-cookie-less-environment",
+      "to": "https://getsimba.ai/blog/marketing-mix-modeling-business-case/",
+      "title": "Moved to Marketing Mix Modeling on Simba",
+      "note": "Redirecting to privacy-resilient marketing measurement on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/balancing-short-term-and-long-term-marketing-goals-for-success",
+      "to": "https://getsimba.ai/blog/long-term-marketing-effects-pymc-marketing/",
+      "title": "Moved to Long-Term Brand Measurement on Simba",
+      "note": "Superseded by the updated long-term brand measurement guide on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/the-coefficient-of-variation-as-a-metric-for-market-competition",
+      "to": "https://getsimba.ai/blog/",
+      "title": "Marketing Science Blog | Simba",
+      "note": "Active marketing science articles now live on the Simba blog."
+    },
+    {
+      "from": "/learn/f/the-bayesian-workflow---conversion-analysis",
+      "to": "https://getsimba.ai/blog/bayesian-mmm-explained/",
+      "title": "Moved to Bayesian MMM Explained on Simba",
+      "note": "Redirecting to current Bayesian workflow writing on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/the-advertising-spend-sweet-spot---part-i---monopolies",
+      "to": "https://getsimba.ai/blog/goal-seeking-mmm-budget-optimization/",
+      "title": "Moved to Goal-Seeking MMM Budget Optimization on Simba",
+      "note": "Redirecting to optimal advertising budget guides on getsimba.ai."
+    },
+    {
+      "from": "/learn/f/1749-is-born",
+      "to": "/#about",
+      "title": "About 1749 Ltd.",
+      "note": "Redirecting to the current company overview on 1749.io."
+    }
+  ]
+}
