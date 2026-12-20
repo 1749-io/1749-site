@@ -22,23 +22,12 @@
     const root = byId("dist-observatory");
     const stage = byId("dist-stage");
     const canvas = byId("dist-canvas");
-    const kickerEl = byId("dist-kicker");
-    const nameEl = byId("dist-name");
-    const formulaEl = byId("dist-formula");
-    const toggleBtn = byId("dist-toggle");
-    const toggleLabel = byId("dist-toggle-label");
     const progBar = byId("dist-progress-bar");
     if (!root || !stage || !canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const DISTS = [
-      ["laplace", "01 / 05 · Manifold", "Laplace (1749)", "p(r) ∝ exp(-r / b) · Cusp spire"],
-      ["normal", "02 / 05 · Posterior", "Bivariate Normal", "N(μ, Σ) · ρ = 0.62 · 94% HDI"],
-      ["mixture", "03 / 05 · Regimes", "Gaussian Mixture", "0.58 N₁ + 0.42 N₂ · Bimodal"],
-      ["student-t", "04 / 05 · Robust", "Student-t (Heavy Tails)", "t(ν = 2.4) · Heavy tails"],
-      ["dirichlet", "05 / 05 · Simplex", "Dirichlet Simplex", "Dir(4.2, 2.7, 2.0) · Σ wᵢ = 1"],
-    ];
+    const DISTS = ["laplace", "normal", "mixture", "student-t", "dirichlet"];
 
     let seed = 17490323;
     const rand = () => {
@@ -294,7 +283,7 @@
       pSpring[i] = 11.5 + pHash[i] * 5.2;
     }
 
-    let cur = 0, mElapsed = MORPH_SETTLE, dT = 2000, paused = false, vis = true, raf = null, prevTs = 0, sim = 0;
+    let cur = 0, mElapsed = MORPH_SETTLE, dT = 2000, vis = true, raf = null, prevTs = 0, sim = 0;
     let yaw = 0.42, pitch = 0.44, hYaw = 0, hPitch = 0, dVel = 0, drag = false, moved = false, sx = 0, sy = 0, lx = 0, ly = 0;
     let vw = 560, vh = 442;
     let prevDist = 0;
@@ -312,12 +301,8 @@
       hasPrev.fill(0);
     };
 
-    const setHud = (i) => {
-      const [id, kick, nm, fm] = DISTS[i];
-      root.dataset.dist = id;
-      if (kickerEl) kickerEl.textContent = kick;
-      if (nameEl) nameEl.textContent = nm;
-      if (formulaEl) formulaEl.textContent = fm;
+    const setDistAttr = (i) => {
+      root.dataset.dist = DISTS[i];
     };
 
     const morphTo = (t) => {
@@ -353,11 +338,7 @@
         vyA[i] += (0.85 + 1.15 * sin(pPhase[i])) * gentle;
       }
 
-      root.classList.add("is-swapping");
-      window.setTimeout(() => {
-        setHud(d);
-        root.classList.remove("is-swapping");
-      }, 160);
+      setDistAttr(d);
     };
 
     const guides = (id, al, cy, syv, cp, sp, cx, cyS, foc, cam) => {
@@ -440,14 +421,12 @@
       const inFlight = mElapsed < MORPH_SETTLE;
       if (inFlight) mElapsed += dt * 1000;
 
-      if (!paused) {
-        if (!inFlight) {
-          dT += dt * 1000;
-          if (progBar) progBar.style.transform = `scaleX(${min(1, dT / DWELL).toFixed(3)})`;
-          if (dT >= DWELL) morphTo(cur + 1);
-        } else if (progBar) {
-          progBar.style.transform = "scaleX(0)";
-        }
+      if (!inFlight) {
+        dT += dt * 1000;
+        if (progBar) progBar.style.transform = `scaleX(${min(1, dT / DWELL).toFixed(3)})`;
+        if (dT >= DWELL) morphTo(cur + 1);
+      } else if (progBar) {
+        progBar.style.transform = "scaleX(0)";
       }
 
       if (!drag) {
@@ -460,16 +439,16 @@
       const cp = cos(pitch);
       const sp = sin(pitch);
       const cx = vw * 0.5;
-      const cyS = vh * 0.565;
+      const cyS = vh * 0.55;
       const cam = 5.05;
-      const foc = min(vw, vh) * 1.38;
+      const foc = min(vw, vh) * 1.34;
 
       ctx.clearRect(0, 0, vw, vh);
       const mt = min(1, mElapsed / MORPH_SETTLE);
       if (mt < 1 && prevDist !== cur) {
-        guides(DISTS[prevDist][0], max(0, 1 - mt * 1.9), cy, syv, cp, sp, cx, cyS, foc, cam);
-        guides(DISTS[cur][0], max(0, (mt - 0.3) / 0.7), cy, syv, cp, sp, cx, cyS, foc, cam);
-      } else guides(DISTS[cur][0], 1, cy, syv, cp, sp, cx, cyS, foc, cam);
+        guides(DISTS[prevDist], max(0, 1 - mt * 1.9), cy, syv, cp, sp, cx, cyS, foc, cam);
+        guides(DISTS[cur], max(0, (mt - 0.3) / 0.7), cy, syv, cp, sp, cx, cyS, foc, cam);
+      } else guides(DISTS[cur], 1, cy, syv, cp, sp, cx, cyS, foc, cam);
 
       const tgt = states[cur];
       const pm = perms[cur];
@@ -647,12 +626,6 @@
       hYaw = hPitch = 0;
     });
 
-    on(toggleBtn, "click", () => {
-      paused = !paused;
-      toggleBtn.setAttribute("aria-pressed", String(paused));
-      toggleBtn.setAttribute("aria-label", paused ? "Resume distribution cycle" : "Pause distribution cycle");
-      if (toggleLabel) toggleLabel.textContent = paused ? "Paused" : "Live";
-    });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(
         (es) => {
@@ -667,7 +640,7 @@
     if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
     else on(window, "resize", resize, { passive: true });
 
-    setHud(0);
+    setDistAttr(0);
     resize();
     draw(0);
     root.classList.add("is-ready");

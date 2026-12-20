@@ -696,18 +696,7 @@ def build_home_html(
           </div>
         </div>
 
-        <aside id="dist-observatory" class="dist-observatory" data-dist="laplace" aria-label="Interactive three-dimensional probability distribution particle sculpture">
-          <div class="dist-hud-top">
-            <div class="dist-meta">
-              <span id="dist-kicker" class="dist-kicker">01 / 05 · Manifold</span>
-              <strong id="dist-name" class="dist-name">Laplace (1749)</strong>
-              <span id="dist-formula" class="dist-formula">p(r) &prop; exp(-r / b) · Cusp spire</span>
-            </div>
-            <button id="dist-toggle" class="dist-toggle" type="button" aria-pressed="false" aria-label="Pause distribution cycle">
-              <span class="dist-pulse" aria-hidden="true"></span>
-              <span id="dist-toggle-label">Live</span>
-            </button>
-          </div>
+        <aside id="dist-observatory" class="dist-observatory" data-dist="laplace" aria-label="Interactive three-dimensional probability distribution particle sculpture starting from a Laplace (1749) spire">
           <div id="dist-stage" class="dist-stage">
             {render_hero_laplace_fallback_svg()}
             <canvas id="dist-canvas" class="dist-canvas" aria-hidden="true"></canvas>
