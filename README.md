@@ -12,7 +12,7 @@ Fast, zero-bloat static company hub for **1749 Ltd.** (`https://1749.io`), built
   - `/.well-known/mcp.json` (structured index of public `simba-mcp` and `room-by-room` MCP servers)
   - `/.well-known/agent-card.json` (machine-readable company, capability, and human-approval metadata)
   - Explicit AI search crawler allow rules in `/robots.txt` and bidirectional cross-links to `getsimba.ai/llms.txt` and `roombyroom.1749.io/llms.txt`.
-- **Ecosystem cross-linking**: Cleanly connects `1749.io` to **Simba** (`getsimba.ai`, `docs.simba-mmm.com`, `simba-mcp` on GitHub and PyPI), **Room by Room** (`roombyroom.1749.io`, 3D & IFC4 gallery, browser playgrounds, GitHub, PyPI, walkthrough film), **`pymc-marketing-sweep`**, selected 2026 technical essays, and direct consultancy services.
+- **Ecosystem cross-linking**: Cleanly connects `1749.io` to **Simba** (`getsimba.ai`, `docs.simba-mmm.com`, `simba-mcp` on GitHub and PyPI), **Room by Room** (`roombyroom.1749.io`, 3D & IFC4 gallery, browser playgrounds, GitHub, PyPI, walkthrough film), selected 2026 technical essays, and direct consultancy services.
 
 ## Local development
 

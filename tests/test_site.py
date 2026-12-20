@@ -218,7 +218,8 @@ class TestSiteBuild(unittest.TestCase):
             "https://roombyroom.1749.io/playground/",
             "https://github.com/1749-io/room-by-room",
             "https://pypi.org/project/room-by-room/",
-            "https://github.com/1749-io/pymc-marketing-sweep",
+            "https://github.com/1749-io",
+            "https://getsimba.ai/blog/mmm-prior-sweep-pymc-marketing/",
             "/llms.txt",
             "/llms-full.txt",
             "/index.md",
@@ -361,6 +362,7 @@ class TestSiteBuild(unittest.TestCase):
             "kestrel-core",
             "simba-reviewer",
             "1749-finance",
+            "pymc-marketing-sweep",
         ]
         for path in self.out_dir.rglob("*"):
             if not path.is_file() or path.suffix not in {".html", ".txt", ".md", ".json", ".xml", ".css", ".js"}:

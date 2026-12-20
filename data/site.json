@@ -236,10 +236,10 @@
           "detail": "Run the stdio MCP server with uvx room-by-room mcp."
         },
         {
-          "label": "pymc-marketing-sweep (GitHub)",
-          "href": "https://github.com/1749-io/pymc-marketing-sweep",
+          "label": "1749-io on GitHub",
+          "href": "https://github.com/1749-io",
           "meta": "github.com",
-          "detail": "Reproducible hierarchical MMM prior-sweep case study and code."
+          "detail": "Public repositories, open-source MCP servers, and documentation."
         }
       ]
     },
@@ -551,7 +551,7 @@
       "date": "Aug 2026",
       "topic": "Open Research",
       "title": "When Your MMM Won't Mix: Predict the Better Prior",
-      "summary": "Diagnosing and fixing badly mixing hierarchical MMMs with prior sweeps, paired with the open-source pymc-marketing-sweep repository.",
+      "summary": "Diagnosing and fixing badly mixing hierarchical MMMs with systematic prior sweeps in PyMC-Marketing 1.0.",
       "href": "https://getsimba.ai/blog/mmm-prior-sweep-pymc-marketing/",
       "source": "getsimba.ai"
     },
