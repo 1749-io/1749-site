@@ -1524,16 +1524,71 @@ a:hover .ext-arrow {
   padding: 0;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-btn {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
   color: var(--body);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
   transition: color 140ms ease;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-btn:hover {
   color: var(--ink);
+}
+
+/* Consent-gated GA4 notice */
+.consent-banner {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  width: min(440px, calc(100% - 2.5rem));
+  padding: 1.05rem 1.2rem;
+  background: rgba(15, 22, 29, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.consent-banner[hidden] {
+  display: none;
+}
+
+.consent-copy {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--body);
+}
+
+.consent-copy a {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.84rem;
 }
 
 /* Secondary prose pages (Privacy, 404, Redirect fallback) */
@@ -1704,6 +1759,13 @@ a:hover .ext-arrow {
 
   .meta-card dt {
     margin-top: 0.5rem;
+  }
+
+  .consent-banner {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
   }
 }
 

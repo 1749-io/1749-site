@@ -192,10 +192,15 @@ class TestSiteBuild(unittest.TestCase):
         self.assertEqual(inspector.canonical, "https://1749.io/")
         self.assertIn("dist-observatory", inspector.ids)
         self.assertIn("dist-canvas", inspector.ids)
+        self.assertIn("consent-banner", inspector.ids)
+        self.assertIn("cookie-settings-btn", inspector.ids)
+        self.assertIn('data-ga4="G-LWQ792G852"', html_text)
         self.assertIn("Laplace (1749)", html_text)
         js_text = (self.out_dir / "assets/app.js").read_text(encoding="utf-8")
         for dist_id in ("laplace", "normal", "mixture", "student-t", "dirichlet"):
             self.assertIn(dist_id, js_text, f"Missing hero distribution definition: {dist_id}")
+        for gate_token in ("globalPrivacyControl", "doNotTrack", "analytics_storage", "site_1749_consent"):
+            self.assertIn(gate_token, js_text, f"Missing consent gate token in app.js: {gate_token}")
 
         # Verify rich cross-linking across verified 1749 properties
         hrefs = {link.get("href", "") for link in inspector.links}
@@ -377,8 +382,11 @@ class TestSiteBuild(unittest.TestCase):
             "14604901",
             "6 Swale Drive, Altrincham, England, WA14 4UD",
             "info@1749.io",
-            "19 December 2026",
+            "20 December 2026",
             "self-hosted typography",
+            "Google Analytics 4",
+            "G-LWQ792G852",
+            "Cookie settings",
         ):
             self.assertIn(expected, text)
 

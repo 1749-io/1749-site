@@ -794,8 +794,84 @@
     upd();
   }
 
+  /* 5. Consent-Gated GA4 (UK PECR / GPC / DNT) */
+  function initConsentAnalytics() {
+    const b = byId("consent-banner");
+    const acc = byId("consent-accept");
+    const dec = byId("consent-decline");
+    const cfg = byId("cookie-settings-btn");
+    if (!b) return;
+    const id = (b.dataset.ga4 || "").trim();
+    const K = "site_1749_consent";
+    const h = location.hostname;
+    const prod = h === "1749.io" || h === "www.1749.io";
+    const optOut = () =>
+      navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || navigator.doNotTrack === "yes";
+    let mem = null, go = false;
+    const read = () => {
+      if (optOut()) return "denied";
+      if (mem) return mem;
+      try {
+        const v = localStorage.getItem(K);
+        return v === "granted" || v === "denied" ? v : null;
+      } catch {
+        return null;
+      }
+    };
+    const startGa = () => {
+      if (!id || go || !prod || read() !== "granted") return;
+      go = true;
+      window.dataLayer = window.dataLayer || [];
+      const g = (window.gtag = function () {
+        window.dataLayer.push(arguments);
+      });
+      g("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      g("consent", "update", { analytics_storage: "granted" });
+      g("js", new Date());
+      g("config", id, { anonymize_ip: true });
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+    };
+    const save = (v) => {
+      try {
+        localStorage.setItem(K, v);
+        mem = null;
+      } catch {
+        mem = v;
+      }
+      b.hidden = true;
+      if (window.gtag) window.gtag("consent", "update", { analytics_storage: v });
+      if (v === "granted") startGa();
+    };
+    const cur = read();
+    if (cur === null) b.hidden = false;
+    else if (cur === "granted") startGa();
+    on(acc, "click", () => save("granted"));
+    on(dec, "click", () => save("denied"));
+    on(cfg, "click", () => {
+      b.hidden = false;
+      if (dec) dec.focus();
+    });
+    on(document, "click", (e) => {
+      if (!go || read() !== "granted" || !window.gtag) return;
+      const a = e.target?.closest?.("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      const sec = a.closest("section,footer,header")?.id || "page";
+      if (href.startsWith("mailto:")) return window.gtag("event", "email_click", { link_section: sec });
+      if (!/^https?:/i.test(href)) return;
+      try {
+        const u = new URL(href);
+        if (u.hostname !== h) window.gtag("event", "outbound_click", { link_domain: u.hostname, link_url: u.origin + u.pathname, link_section: sec });
+      } catch {}
+    });
+  }
+
   initDistributionObservatory();
   initDisciplineSelector();
   initEmailCopy();
   initActiveNav();
+  initConsentAnalytics();
 })();

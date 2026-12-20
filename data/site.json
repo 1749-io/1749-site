@@ -10,7 +10,8 @@
     "theme_color": "#0a0e12",
     "copyright_year": 2026,
     "og_image": "/assets/og-1749.png",
-    "og_image_alt": "1749 Ltd. banner showing the SVNTN FORTY NINE 1749 monogram beside an illuminated three-dimensional Laplace probability distribution spire."
+    "og_image_alt": "1749 Ltd. banner showing the SVNTN FORTY NINE 1749 monogram beside an illuminated three-dimensional Laplace probability distribution spire.",
+    "ga4_measurement_id": "G-LWQ792G852"
   },
   "company": {
     "legal_name": "1749 Ltd.",
@@ -26,7 +27,7 @@
     "github_org": "https://github.com/1749-io",
     "contact_email": "info@1749.io",
     "booking_url": "https://calendly.com/1749-info/",
-    "privacy_effective_date": "19 December 2026"
+    "privacy_effective_date": "20 December 2026"
   },
   "nav": [
     {
@@ -910,6 +911,12 @@
     },
     {
       "from": "/learn/f/improving-media-efficiency-by-15%-for-a-global-tourist-board",
+      "to": "https://getsimba.ai/blog/tourism-marketing-mix-modeling-case-study/",
+      "title": "Moved to Tourism Marketing Mix Modeling Case Study on Simba",
+      "note": "Updated 2026 multi-market tourism MMM worked example using delayed adstock and budget reallocation."
+    },
+    {
+      "from": "/learn/f/improving-media-efficiency-by-15-for-a-global-tourist-board",
       "to": "https://getsimba.ai/blog/tourism-marketing-mix-modeling-case-study/",
       "title": "Moved to Tourism Marketing Mix Modeling Case Study on Simba",
       "note": "Updated 2026 multi-market tourism MMM worked example using delayed adstock and budget reallocation."

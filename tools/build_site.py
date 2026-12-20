@@ -136,8 +136,11 @@ def minify_js(raw: str) -> str:
     return "\n".join(joined) + "\n"
 
 
-def brand_mark_svg(width: int = 62, height: int = 40, css_class: str = "brand-mark") -> str:
+def brand_mark_svg(width: int = 62, height: int = 40, css_class: str = "brand-mark", *, use_ref: bool = False) -> str:
     """Modernised 5x3 SVNTN FORTY NINE + vertical brass 1749 architectural monogram."""
+    cls_attr = f' class="{css_class}"' if css_class else ""
+    if use_ref:
+        return f'<svg{cls_attr} viewBox="0 0 120 78" width="{width}" height="{height}" aria-hidden="true"><use href="#m1749"/></svg>'
     cols = (18, 39, 60, 81, 102)
     rows = (
         (24.5, ("S", "V", "N", "T", "N")),
@@ -149,9 +152,9 @@ def brand_mark_svg(width: int = 62, height: int = 40, css_class: str = "brand-ma
         for ry, letters in rows
         for ci, ch in enumerate(letters)
     )
-    cls_attr = f' class="{css_class}"' if css_class else ""
     return (
         f'<svg{cls_attr} viewBox="0 0 120 78" width="{width}" height="{height}" aria-hidden="true">'
+        '<g id="m1749">'
         '<rect x="1" y="1" width="118" height="76" rx="10" fill="#10161e" stroke="#d8a66c" stroke-opacity="0.28" stroke-width="1.4"/>'
         '<g fill="#eef2f4" font-family="Space Grotesk,Plus Jakarta Sans,system-ui,sans-serif" font-size="16.5" font-weight="600" text-anchor="middle">'
         f"{glyphs}"
@@ -159,7 +162,7 @@ def brand_mark_svg(width: int = 62, height: int = 40, css_class: str = "brand-ma
         '<text x="102" y="60.4" transform="rotate(-90 102 60.4)" fill="#e7bc89" '
         'font-family="Space Grotesk,ui-monospace,sans-serif" font-size="6.4" font-weight="700" '
         'letter-spacing="0.06em" text-anchor="middle" dominant-baseline="central">1749</text>'
-        "</svg>"
+        "</g></svg>"
     )
 
 
@@ -257,7 +260,7 @@ def render_footer(data: dict) -> str:
     <div class="container footer-grid">
       <div class="footer-entity">
         <div class="footer-brand">
-          {brand_mark_svg(56, 36, "footer-mark")}
+          {brand_mark_svg(56, 36, "footer-mark", use_ref=True)}
           <strong>&copy; {site['copyright_year']} {esc(company['legal_name'])}</strong>
         </div>
         <span>
@@ -273,11 +276,23 @@ def render_footer(data: dict) -> str:
         <li><a href="{esc(company['github_org'])}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="{esc(company['founder_linkedin'])}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="/privacy/">Privacy notice</a></li>
+        <li><button id="cookie-settings-btn" class="footer-btn" type="button">Cookie settings</button></li>
         <li><a href="/llms.txt">llms.txt</a></li>
         <li><a href="/.well-known/mcp.json">MCP index</a></li>
       </ul>
     </div>
   </footer>"""
+
+
+def render_consent_banner(data: dict) -> str:
+    ga_id = data["site"].get("ga4_measurement_id", "")
+    return f"""  <div id="consent-banner" class="consent-banner" role="dialog" aria-label="Cookie consent" data-ga4="{esc(ga_id)}" hidden>
+    <p class="consent-copy">We use Google Analytics to see which pages and links bring visitors to 1749.io. It sets an analytics cookie, so it stays off unless you accept. No advertising cookies are set either way. <a href="/privacy/">Privacy notice</a>.</p>
+    <div class="consent-actions">
+      <button id="consent-decline" class="btn btn-secondary btn-sm" type="button">Decline</button>
+      <button id="consent-accept" class="btn btn-primary btn-sm" type="button">Accept</button>
+    </div>
+  </div>"""
 
 
 def render_project_card(project: dict) -> str:
@@ -880,6 +895,7 @@ def build_home_html(
   </main>
 
 {render_footer(data)}
+{render_consent_banner(data)}
 
   <script src="{esc(js_href)}" defer></script>
 </body>
@@ -887,7 +903,7 @@ def build_home_html(
 """
 
 
-def build_privacy_html(data: dict, *, base_url: str, inline_css: str, og_dims: tuple[int, int]) -> str:
+def build_privacy_html(data: dict, *, base_url: str, inline_css: str, js_href: str, og_dims: tuple[int, int]) -> str:
     company = data["company"]
     head = render_head(
         data,
@@ -923,8 +939,9 @@ def build_privacy_html(data: dict, *, base_url: str, inline_css: str, og_dims: t
           </dl>
         </div>
 
-        <h2>Cookies, fonts, and third-party requests</h2>
-        <p>1749.io is a static informational website with self-hosted typography and zero third-party embeds on page load. We do not set advertising cookies, cross-site trackers, or analytics cookies on this site.</p>
+        <h2>Cookies, analytics, and third-party requests</h2>
+        <p>1749.io is a static informational website with self-hosted typography and zero third-party embeds on initial page load before consent. We do not set advertising cookies or cross-site ad trackers.</p>
+        <p>With your consent, we load <strong>Google Analytics 4</strong> (property <code>{esc(data['site']['ga4_measurement_id'])}</code>) to understand which pages and outbound links visitors use. Analytics stays off unless you click Accept on the cookie notice, and stays off automatically if your browser sends a Global Privacy Control (GPC) or Do Not Track signal. You can change or withdraw your consent at any time via <strong>Cookie settings</strong> in the footer.</p>
         <p>The site is served statically via GitHub Pages. That hosting provider processes standard HTTP request metadata (such as IP address and user agent) strictly as needed to deliver pages securely.</p>
 
         <h2>Direct emails and introductory calls</h2>
@@ -946,6 +963,9 @@ def build_privacy_html(data: dict, *, base_url: str, inline_css: str, og_dims: t
   </main>
 
 {render_footer(data)}
+{render_consent_banner(data)}
+
+  <script src="{esc(js_href)}" defer></script>
 </body>
 </html>
 """
@@ -1199,9 +1219,9 @@ def build_privacy_md(data: dict, *, base_url: str) -> str:
             f"- **Registered office**: {company['registered_office']}",
             f"- **Contact email**: {company['contact_email']}",
             "",
-            "## Cookies, fonts, and third-party requests",
+            "## Cookies, analytics, and third-party requests",
             "",
-            "1749.io is a static informational website with self-hosted typography and zero third-party embeds on page load. We do not set advertising cookies, cross-site trackers, or analytics cookies on this site.",
+            f"1749.io is a static informational website with self-hosted typography and zero third-party embeds on initial page load before consent. With your explicit consent via the cookie notice, we load Google Analytics 4 ({data['site']['ga4_measurement_id']}) to measure page visits and outbound links. Analytics remains off unless you click Accept, respects Global Privacy Control and Do Not Track signals automatically, and sets no advertising cookies. You can update your choice anytime via Cookie settings in the footer.",
             "",
             "## Direct emails and introductory calls",
             "",
@@ -1358,7 +1378,7 @@ def build_site(out_dir: Path, *, base_url: str) -> None:
     privacy_dir = out_dir / "privacy"
     privacy_dir.mkdir(parents=True, exist_ok=True)
     (privacy_dir / "index.html").write_text(
-        minify_html(build_privacy_html(data, base_url=base_url, inline_css=inline_css, og_dims=og_dims)),
+        minify_html(build_privacy_html(data, base_url=base_url, inline_css=inline_css, js_href=js_href, og_dims=og_dims)),
         encoding="utf-8",
         newline="\n",
     )
