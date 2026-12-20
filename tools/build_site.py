@@ -195,9 +195,11 @@ def render_head(
     if markdown_href:
         md_link = f'\n  <link rel="alternate" type="text/markdown" title="{esc(title)} (Markdown)" href="{esc(markdown_href)}">'
 
-    bing_meta = ""
+    verify_metas = ""
+    if site.get("google_verification"):
+        verify_metas += f'\n  <meta name="google-site-verification" content="{esc(site["google_verification"])}">'
     if site.get("bing_verification"):
-        bing_meta = f'\n  <meta name="msvalidate.01" content="{esc(site["bing_verification"])}">'
+        verify_metas += f'\n  <meta name="msvalidate.01" content="{esc(site["bing_verification"])}">'
 
     return f"""<!DOCTYPE html>
 <html lang="{esc(site['lang'])}">
@@ -206,7 +208,7 @@ def render_head(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="{esc(robots)}">{bing_meta}
+  <meta name="robots" content="{esc(robots)}">{verify_metas}
   <meta name="theme-color" content="{esc(site['theme_color'])}">
   <link rel="canonical" href="{esc(canonical_url)}">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
