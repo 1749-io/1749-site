@@ -46,6 +46,10 @@
       "href": "#ecosystem"
     },
     {
+      "label": "About",
+      "href": "#about"
+    },
+    {
       "label": "Contact",
       "href": "#contact"
     }
@@ -566,11 +570,71 @@
     }
   ],
   "about": {
-    "eyebrow": "About 1749 Ltd.",
+    "eyebrow": "Founder & studio",
     "heading": "Applied probability, built to hold up under scrutiny",
+    "founder_profile": {
+      "initials": "NO",
+      "kicker": "Founder",
+      "name": "Niall Oulton",
+      "role_line": "Founder, 1749 Ltd. · Simba Lead · VP, PyMC Labs",
+      "bio": [
+        "Niall Oulton is the founder of 1749 Ltd., lead behind Simba, and Vice President at PyMC Labs, where he leads global client engagements and brings cutting-edge Bayesian research into enterprise decision-making.",
+        "With more than 15 years across marketing effectiveness, econometrics, and analytics leadership, he advises executive teams at global brands and agencies on investment and measurement strategy. He sits on the Technical Judging Panel for the 2026 IPA Effectiveness Awards, has contributed to PyMC-Marketing and CausalPy, and co-leads PyMC Labs' Bayesian modelling workshops."
+      ],
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/nialloulton20"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/nialloulton"
+        },
+        {
+          "label": "Simba Team",
+          "href": "https://getsimba.ai/people/"
+        },
+        {
+          "label": "2026 IPA Technical Judges",
+          "href": "https://ipa.co.uk/news/ipa-effectiveness-awards-2026-technical-and-industry-judges/"
+        }
+      ],
+      "credentials": [
+        {
+          "label": "Industry judging",
+          "value": "Technical Judge, 2026 IPA Effectiveness Awards",
+          "href": "https://ipa.co.uk/news/ipa-effectiveness-awards-2026-technical-and-industry-judges/"
+        },
+        {
+          "label": "Consultancy",
+          "value": "VP, PyMC Labs (global engagements & applied research) & Founder, 1749 Ltd.",
+          "href": "https://www.pymc-labs.com/"
+        },
+        {
+          "label": "Product lead",
+          "value": "Simba Bayesian MMM platform & Simba MCP",
+          "href": "https://getsimba.ai/"
+        },
+        {
+          "label": "Open source",
+          "value": "Contributor to PyMC-Marketing & CausalPy; 1749-io maintainer",
+          "href": "https://github.com/1749-io"
+        },
+        {
+          "label": "Teaching",
+          "value": "Co-lead, PyMC Labs Bayesian Modelling Workshops",
+          "href": "https://www.pymc-labs.com/courses/probabilistic-programming-bayesian-modeling-pymc"
+        },
+        {
+          "label": "Experience",
+          "value": "15+ years in marketing analytics, MMM, and experimentation",
+          "href": ""
+        }
+      ]
+    },
     "paragraphs": [
       "1749 takes its name from the birth year of Pierre-Simon Laplace (1749 to 1827), whose work laid the foundations of Bayesian inference and quantitative reasoning under uncertainty.",
-      "Founded by Niall Oulton after more than 15 years in marketing analytics and statistics, 1749 Ltd. operates as a focused UK company building both commercial platforms and specialist client software."
+      "Operating as an independent UK company (1749 Ltd., Company No. 14604901), the studio combines commercial product engineering, open-source tooling, and direct senior consultancy."
     ],
     "principles": [
       {

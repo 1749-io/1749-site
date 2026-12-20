@@ -165,7 +165,7 @@ class TestSiteBuild(unittest.TestCase):
         js_raw = js_path.read_bytes()
         gz_total = len(gzip.compress(html_raw, compresslevel=9)) + len(gzip.compress(js_raw, compresslevel=9))
         self.assertLess(gz_total, 30_000, f"Homepage + JS gzipped payload too large: {gz_total} bytes")
-        self.assertLess(len(html_raw) + len(js_raw), 115_000, "Uncompressed homepage + JS exceeded 115 KB")
+        self.assertLess(len(html_raw) + len(js_raw), 130_000, "Uncompressed homepage + JS exceeded 130 KB")
 
     def test_css_protects_buttons_and_scroll_margin(self) -> None:
         css = (self.out_dir / "assets/style.css").read_text(encoding="utf-8")

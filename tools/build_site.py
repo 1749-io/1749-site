@@ -80,6 +80,9 @@ def minify_css(raw: str) -> str:
     collapsed = re.sub(r"\s+", " ", no_comments)
     collapsed = re.sub(r"\s*([{};:,>~])\s*", r"\1", collapsed)
     collapsed = collapsed.replace(";}", "}")
+    # Trim redundant leading zeros on decimal CSS values (e.g. 0.45 -> .45) and 0px/0rem -> 0
+    collapsed = re.sub(r"([:,(\s])0\.(\d+)", r"\1.\2", collapsed)
+    collapsed = re.sub(r"([:,\s])0(?:px|rem)\b", r"\g<1>0", collapsed)
     # Restore required space after 'and' / 'not' in @media queries
     collapsed = re.sub(r"@media\s*([a-z]+)\(", r"@media \1 (", collapsed)
     collapsed = re.sub(r"\)and\(", ") and (", collapsed)
@@ -123,7 +126,14 @@ def minify_js(raw: str) -> str:
         rebuilt = "".join(p if i % 2 == 1 else compact_code(p) for i, p in enumerate(parts)).strip()
         if rebuilt:
             out.append(rebuilt)
-    return "\n".join(out) + "\n"
+    # Join lines that safely end with ; { or , (zero ASI risk)
+    joined: list[str] = []
+    for ln in out:
+        if joined and joined[-1][-1] in ";{,":
+            joined[-1] += ln
+        else:
+            joined.append(ln)
+    return "\n".join(joined) + "\n"
 
 
 def brand_mark_svg(width: int = 62, height: int = 40, css_class: str = "brand-mark") -> str:
@@ -408,17 +418,33 @@ def build_json_ld_graph(data: dict, *, base_url: str) -> dict:
                 "@type": "Person",
                 "@id": founder_id,
                 "name": company["founder"],
-                "jobTitle": "Founder",
+                "jobTitle": "Founder, 1749 Ltd.; Simba Lead; Vice President, PyMC Labs",
                 "worksFor": {"@id": org_id},
+                "affiliation": [
+                    {
+                        "@type": "Organization",
+                        "name": "PyMC Labs",
+                        "url": "https://www.pymc-labs.com/",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "Institute of Practitioners in Advertising (IPA)",
+                        "url": "https://ipa.co.uk/",
+                    },
+                ],
+                "award": "Technical Judge, 2026 IPA Effectiveness Awards",
                 "url": company["founder_people_url"],
                 "sameAs": [
                     company["founder_linkedin"],
                     company["founder_github"],
                     company["founder_people_url"],
+                    "https://ipa.co.uk/news/ipa-effectiveness-awards-2026-technical-and-industry-judges/",
                 ],
                 "knowsAbout": [
                     "Bayesian Marketing Mix Modelling",
                     "PyMC-Marketing",
+                    "CausalPy",
+                    "Geo-experiment and lift test design",
                     "Marketing Science",
                     "Model Context Protocol",
                     "AI Engineering",
@@ -613,6 +639,24 @@ def build_home_html(
         for post in data["featured_writing"]
     )
 
+    founder_profile = about["founder_profile"]
+    founder_bio_html = "\n                ".join(f"<p>{esc(p)}</p>" for p in founder_profile["bio"])
+    founder_links_html = "\n                ".join(
+        f'<a class="founder-link" href="{esc(lk["href"])}" target="_blank" rel="noopener noreferrer">'
+        f'{esc(lk["label"])} <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>'
+        for lk in founder_profile["links"]
+    )
+    founder_creds_html = "\n                ".join(
+        (
+            f'<li class="cred-row"><span class="cred-label">{esc(cr["label"])}</span>'
+            f'<a class="cred-value cred-value--link" href="{esc(cr["href"])}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(cr["value"])} <span class="ext-arrow" aria-hidden="true">&#8599;</span></a></li>'
+            if cr.get("href")
+            else f'<li class="cred-row"><span class="cred-label">{esc(cr["label"])}</span>'
+            f'<span class="cred-value">{esc(cr["value"])}</span></li>'
+        )
+        for cr in founder_profile["credentials"]
+    )
     about_paragraphs_html = "\n          ".join(f"<p>{esc(p)}</p>" for p in about["paragraphs"])
     principles_html = "\n          ".join(
         f"""<li class="principle-item">
@@ -753,15 +797,49 @@ def build_home_html(
     </section>
 
     <section id="about" class="chapter chapter--deferred" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <div class="about-copy">
-          <p class="eyebrow">{esc(about['eyebrow'])}</p>
-          <h2 id="about-heading" class="section-heading">{esc(about['heading'])}</h2>
-          {about_paragraphs_html}
+      <div class="container">
+        <div class="chapter-surface">
+          <div class="chapter-head">
+            <p class="eyebrow">{esc(about['eyebrow'])}</p>
+            <h2 id="about-heading" class="section-heading">{esc(about['heading'])}</h2>
+          </div>
+
+          <div class="founder-card">
+            <div class="founder-main">
+              <div class="founder-header">
+                <div class="founder-badge" aria-hidden="true">{esc(founder_profile['initials'])}</div>
+                <div>
+                  <p class="founder-kicker">{esc(founder_profile['kicker'])}</p>
+                  <h3 class="founder-name">{esc(founder_profile['name'])}</h3>
+                  <p class="founder-role">{esc(founder_profile['role_line'])}</p>
+                </div>
+              </div>
+              <div class="founder-bio">
+                {founder_bio_html}
+              </div>
+              <div class="founder-links">
+                {founder_links_html}
+              </div>
+            </div>
+
+            <div class="founder-ledger">
+              <p class="deliverables-label">Credentials &amp; affiliations</p>
+              <ul class="cred-list">
+                {founder_creds_html}
+              </ul>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="deliverables-label">Origin &amp; company</p>
+              {about_paragraphs_html}
+            </div>
+            <ul class="principles-list" aria-label="Operating principles">
+              {principles_html}
+            </ul>
+          </div>
         </div>
-        <ul class="principles-list" aria-label="Operating principles">
-          {principles_html}
-        </ul>
       </div>
     </section>
 
@@ -1014,7 +1092,7 @@ def build_llms_txt(data: dict, *, base_url: str) -> str:
             f"- Introductory calls: {company['booking_url']}",
             f"- Privacy notice: {base}/privacy/",
             f"- GitHub organisation: {company['github_org']}",
-            f"- Founder: {company['founder']} ({company['founder_linkedin']})",
+            f"- Founder: {company['founder']} ({data['about']['founder_profile']['role_line']} | Technical Judge, 2026 IPA Effectiveness Awards | {company['founder_linkedin']})",
             "",
         ]
     )
@@ -1038,7 +1116,8 @@ def build_llms_full_txt(data: dict, *, base_url: str) -> str:
         f"- **Legal name**: {company['legal_name']}",
         f"- **Jurisdiction & registration**: {company['jurisdiction']}, Company No. {company['company_number']} ({company['companies_house_url']})",
         f"- **Registered office**: {company['registered_office']}",
-        f"- **Founder**: {company['founder']} ({company['founder_linkedin']} | {company['founder_people_url']})",
+        f"- **Founder**: {company['founder']} ({data['about']['founder_profile']['role_line']} | {company['founder_linkedin']} | {company['founder_people_url']})",
+        "- **Founder credentials**: 15+ years in marketing analytics and Bayesian statistics; Vice President at PyMC Labs leading global client engagements and translating cutting-edge Bayesian research into production client work; Technical Judge for the 2026 IPA Effectiveness Awards (https://ipa.co.uk/news/ipa-effectiveness-awards-2026-technical-and-industry-judges/); contributor to PyMC-Marketing and CausalPy; co-lead of PyMC Labs' hands-on Bayesian Modelling Workshops (https://www.pymc-labs.com/courses/probabilistic-programming-bayesian-modeling-pymc).",
         f"- **Direct contact**: {company['contact_email']} | Introductory calls: {company['booking_url']}",
         "- **Naming origin**: Named after Pierre-Simon Laplace (1749 to 1827), pioneer of Bayesian probability.",
         "- **Scope disambiguation**: 1749 Ltd. operates Simba (commercial Bayesian MMM platform and MIT-licensed `simba-mcp`) and maintains open-source projects under `github.com/1749-io` (including `room-by-room` and `pymc-marketing-sweep`). Upstream open-source libraries such as PyMC, PyMC-Marketing, and Daimon are separate projects governed by PyMC / PyMC Labs; 1749 builds on top of them transparently without claiming ownership of upstream PyMC Labs projects.",

@@ -1238,13 +1238,164 @@ a:hover .ext-arrow {
   color: var(--accent-bright);
 }
 
-/* About chapter */
+/* Founder profile & About chapter */
+.founder-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.founder-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.founder-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #0d131a;
+  border: 1px solid var(--accent-border);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright);
+}
+
+.founder-kicker {
+  margin: 0 0 0.16rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.founder-name {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.3vw, 1.72rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.founder-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.founder-bio p {
+  margin: 0 0 0.95rem;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--body);
+}
+
+.founder-bio p:last-child {
+  margin-bottom: 1.2rem;
+}
+
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+}
+
+.founder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.founder-link:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.founder-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: clamp(0rem, 2vw, 1.25rem);
+  border-left: 1px solid var(--line);
+}
+
+.cred-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cred-row {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 0.45rem 0.9rem;
+  align-items: baseline;
+  padding: 0.68rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.cred-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.cred-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cred-value {
+  font-size: 0.89rem;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.cred-value--link {
+  transition: color 140ms ease;
+}
+
+.cred-value--link:hover {
+  color: var(--accent-bright);
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  padding-top: 0.35rem;
+}
+
+.about-copy .deliverables-label {
+  margin-bottom: 0.85rem;
 }
 
 .about-copy p {
@@ -1558,8 +1709,16 @@ a:hover .ext-arrow {
   .ecosystem-grid,
   .discipline-grid,
   .writing-grid,
+  .founder-card,
   .about-grid {
     grid-template-columns: 1fr;
+  }
+
+  .founder-ledger {
+    padding-left: 0;
+    padding-top: 1.25rem;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 
   .hero-headline {
@@ -1641,6 +1800,11 @@ a:hover .ext-arrow {
 
   .dist-hint {
     display: none;
+  }
+
+  .cred-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
   }
 
   .meta-card dl {

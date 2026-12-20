@@ -312,7 +312,7 @@ def render_simba_curve_svg() -> str:
     def sy(y: float) -> float:
         return pad_t + plot_h - (y / y_max) * plot_h
 
-    steps = 44
+    steps = 26
     med_pts = []
     hi_pts = []
     lo_pts = []
@@ -323,12 +323,12 @@ def render_simba_curve_svg() -> str:
         hi_pts.append((px, sy(_hill(x, alpha_hi, k_hi, g_hi))))
         lo_pts.append((px, sy(_hill(x, alpha_lo, k_lo, g_lo))))
 
-    med_d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in med_pts)
+    med_d = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in med_pts)
     band_d = (
         "M"
-        + " L".join(f"{x:.1f},{y:.1f}" for x, y in hi_pts)
+        + " L".join(f"{x:.0f},{y:.0f}" for x, y in hi_pts)
         + " L"
-        + " L".join(f"{x:.1f},{y:.1f}" for x, y in reversed(lo_pts))
+        + " L".join(f"{x:.0f},{y:.0f}" for x, y in reversed(lo_pts))
         + "Z"
     )
 
