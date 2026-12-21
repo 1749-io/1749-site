@@ -456,6 +456,10 @@
         {
           "label": "How Kestrel Governs Simba",
           "href": "https://getsimba.ai/blog/kestrel-powered-by-daimon/"
+        },
+        {
+          "label": "Daimon (GitHub)",
+          "href": "https://github.com/pymc-labs/daimon"
         }
       ],
       "list_heading": "Typical deliverables",
